@@ -144,16 +144,74 @@
 
 ## Traceability
 
-*(Populated during roadmap creation)*
-
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| — | — | — |
+| INF-01 | Phase 1 | Pending |
+| INF-02 | Phase 1 | Pending |
+| INF-03 | Phase 1 | Pending |
+| INF-04 | Phase 1 | Pending |
+| INF-05 | Phase 1 | Pending |
+| INF-06 | Phase 1 | Pending |
+| INF-07 | Phase 1 | Pending |
+| INF-08 | Phase 1 | Pending |
+| INF-09 | Phase 1 | Pending |
+| INF-10 | Phase 1 | Pending |
+| ALRT-01 | Phase 1 | Pending |
+| ALRT-02 | Phase 1 | Pending |
+| ALRT-03 | Phase 1 | Pending |
+| ALRT-04 | Phase 1 | Pending |
+| SENT-01 | Phase 2 | Pending |
+| SENT-02 | Phase 2 | Pending |
+| SENT-03 | Phase 2 | Pending |
+| SENT-04 | Phase 2 | Pending |
+| SENT-05 | Phase 2 | Pending |
+| SENT-06 | Phase 2 | Pending |
+| REG-01 | Phase 3 | Pending |
+| REG-02 | Phase 3 | Pending |
+| MDL-01 | Phase 3 | Pending |
+| MDL-02 | Phase 3 | Pending |
+| MDL-03 | Phase 3 | Pending |
+| MDL-04 | Phase 3 | Pending |
+| MDL-05 | Phase 3 | Pending |
+| MDL-06 | Phase 3 | Pending |
+| MDL-07 | Phase 3 | Pending |
+| STR-01 | Phase 3 | Pending |
+| STR-02 | Phase 3 | Pending |
+| STR-03 | Phase 3 | Pending |
+| OPS-01 | Phase 3 | Pending |
+| OPS-02 | Phase 3 | Pending |
+| OPS-03 | Phase 3 | Pending |
+| LLM-01 | Phase 4 | Pending |
+| LLM-02 | Phase 4 | Pending |
+| LLM-03 | Phase 4 | Pending |
+| LLM-04 | Phase 4 | Pending |
+| CLOUD-01 | Phase 4 | Pending |
+| CLOUD-02 | Phase 4 | Pending |
+| CLOUD-03 | Phase 4 | Pending |
+| CLOUD-04 | Phase 4 | Pending |
+| SAFE-01 | Phase 5 | Pending |
+| SAFE-02 | Phase 5 | Pending |
+| SAFE-03 | Phase 5 | Pending |
+| SAFE-04 | Phase 5 | Pending |
+| SAFE-05 | Phase 5 | Pending |
+| SAFE-06 | Phase 5 | Pending |
+| SAFE-07 | Phase 5 | Pending |
+| RISK-01 | Phase 5 | Pending |
+| RISK-02 | Phase 5 | Pending |
+| RISK-03 | Phase 5 | Pending |
+| RISK-04 | Phase 5 | Pending |
+| EXE-01 | Phase 5 | Pending |
+| EXE-02 | Phase 5 | Pending |
+| EXE-03 | Phase 5 | Pending |
+| EXE-04 | Phase 5 | Pending |
+| AUTO-01 | Phase 6 | Pending |
+| AUTO-02 | Phase 6 | Pending |
+| OBS-01 | Phase 6 | Pending |
 
 **Coverage:**
-- v1 requirements: 51 total
-- Mapped to phases: 0
-- Unmapped: 51 ⚠️
+- v1 requirements: 61 total
+- Mapped to phases: 61
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-04-03*
