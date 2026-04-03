@@ -24,11 +24,14 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 | 5. Safety Layer | Not started | - | - |
 | 6. Autonomous Unlock | Not started | - | - |
 
+## Last Session
+
+**Stopped at:** Phase 1 context gathered
+**Resume file:** .planning/phases/01-data-infrastructure/01-CONTEXT.md
+
 ## Next Action
 
-Run `/gsd:discuss-phase 1` to gather context and clarify approach for Phase 1: Data Infrastructure.
-
-Or run `/gsd:plan-phase 1` to skip discussion and plan directly.
+Run `/gsd:plan-phase 1` to create the execution plan for Phase 1: Data Infrastructure.
 
 ---
 *Initialized: 2026-04-03*
