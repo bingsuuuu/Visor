@@ -15,7 +15,7 @@
 - [ ] **INF-06**: System applies ICA + Wavelet denoising as a batch preprocessing step on training data (not at inference time)
 - [ ] **INF-07**: System reduces feature multicollinearity via VIF analysis and correlation thresholding before model training
 - [ ] **INF-08**: System runs walk-forward backtesting with 252-day training window, 63-day test window, 21-day step size, minimum 4 test periods; results reported as aggregate across all windows with 0.025% commission baked in
-- [ ] **INF-09**: All API keys and secrets accessed via python-dotenv config interface; .env excluded from version control; abstraction layer allows migration to AWS Secrets Manager at Phase 3 without code changes
+- [x] **INF-09**: All API keys and secrets accessed via python-dotenv config interface; .env excluded from version control; abstraction layer allows migration to AWS Secrets Manager at Phase 3 without code changes
 - [ ] **INF-10**: System displays informational PDT counter (rolling 5-day day trades used) in Mode 1 Advisory — display only, no enforcement
 
 ### Sentiment Pipeline
@@ -154,7 +154,7 @@
 | INF-06 | Phase 1 | Pending |
 | INF-07 | Phase 1 | Pending |
 | INF-08 | Phase 1 | Pending |
-| INF-09 | Phase 1 | Pending |
+| INF-09 | Phase 1 | Complete |
 | INF-10 | Phase 1 | Pending |
 | ALRT-01 | Phase 1 | Pending |
 | ALRT-02 | Phase 1 | Pending |
