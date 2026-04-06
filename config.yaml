@@ -1,0 +1,32 @@
+watchlist:
+  tickers:
+    - symbol: AAPL
+      role: source
+    - symbol: MSFT
+      role: source
+    - symbol: GOOG
+      role: source
+    - symbol: NVDA
+      role: target
+    - symbol: TSLA
+      role: target
+    - symbol: AMD
+      role: target
+    - symbol: AVGO
+      role: target
+    - symbol: META
+      role: target
+    - symbol: ORCL
+      role: target
+
+backtest:
+  train_days: 252
+  test_days: 63
+  step_days: 21
+  min_periods: 4
+  commission: 0.00025
+
+session:
+  pre_market_cutoff: "09:25"
+  intraday_confirm_window_minutes: 30
+  pdt_rolling_days: 5
