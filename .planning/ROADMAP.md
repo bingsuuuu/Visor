@@ -31,7 +31,15 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Historical bulk load completes without re-fetching already-stored records; pre-2020 gap is filled via yfinance one-time backfill
   4. Walk-forward backtest runs a minimum of 4 test periods and returns aggregate performance metrics with 0.025% commission baked in
   5. Telegram bot delivers CRITICAL, WARNING, and INFO alerts to the operator channel; /halt and /status commands respond correctly
-**Plans**: TBD
+**Plans**: 6 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Project scaffold: package layout, config, Makefile, secrets abstraction
+- [ ] 01-02-PLAN.md — DuckDB schema (6 tables) and repository abstraction layer
+- [ ] 01-03-PLAN.md — Telegram alerting foundation: send_alert, /halt, /status, severity routing
+- [ ] 01-04-PLAN.md — Data ingest: Alpaca WebSocket with exponential backoff + historical bulk load
+- [ ] 01-05-PLAN.md — Preprocessing pipeline: Z-score, ICA+Wavelet denoising, VIF feature selection
+- [ ] 01-06-PLAN.md — Walk-forward backtest harness, PDT counter, session entrypoint (main.py)
 
 ### Phase 2: Sentiment Pipeline
 **Goal**: All eight sentiment sources are collected, scored by FinBERT locally, and persisted to the warehouse each session; composite score degrades gracefully when any source fails
@@ -97,7 +105,7 @@ Phases execute in numeric order: 1 â†’ 2 â†’ 3 â†’ 4 â†’ 5 â†’ 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Data Infrastructure | 0/TBD | Not started | - |
+| 1. Data Infrastructure | 0/6 | Not started | - |
 | 2. Sentiment Pipeline | 0/TBD | Not started | - |
 | 3. Logic Engine | 0/TBD | Not started | - |
 | 4. Intelligence Layer | 0/TBD | Not started | - |
