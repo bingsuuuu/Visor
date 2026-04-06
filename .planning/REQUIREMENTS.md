@@ -29,10 +29,10 @@
 
 ### Alerting
 
-- [ ] **ALRT-01**: System sends Telegram CRITICAL alerts for: daily circuit breaker triggered, MDD system halt, Alpaca WebSocket disconnect, LLM API failure, Mode 2 execution error
-- [ ] **ALRT-02**: System sends Telegram WARNING alerts for: sentiment T+60 advisory, regime shift detected, retraining triggered, model rollback initiated, DA veto rate outside 15–40% band for 5 consecutive days
-- [ ] **ALRT-03**: System sends Telegram INFO alerts for: session open summary (staged signals ready), daily P&L at 16:05 ET, weekly performance digest on Sunday
-- [ ] **ALRT-04**: Operator can send /halt via Telegram to immediately suspend all signal generation and order placement without closing existing positions; /status returns open positions, daily P&L, and active mode
+- [x] **ALRT-01**: System sends Telegram CRITICAL alerts for: daily circuit breaker triggered, MDD system halt, Alpaca WebSocket disconnect, LLM API failure, Mode 2 execution error
+- [x] **ALRT-02**: System sends Telegram WARNING alerts for: sentiment T+60 advisory, regime shift detected, retraining triggered, model rollback initiated, DA veto rate outside 15–40% band for 5 consecutive days
+- [x] **ALRT-03**: System sends Telegram INFO alerts for: session open summary (staged signals ready), daily P&L at 16:05 ET, weekly performance digest on Sunday
+- [x] **ALRT-04**: Operator can send /halt via Telegram to immediately suspend all signal generation and order placement without closing existing positions; /status returns open positions, daily P&L, and active mode
 
 ### Regime Classification
 
@@ -156,10 +156,10 @@
 | INF-08 | Phase 1 | Pending |
 | INF-09 | Phase 1 | Complete |
 | INF-10 | Phase 1 | Pending |
-| ALRT-01 | Phase 1 | Pending |
-| ALRT-02 | Phase 1 | Pending |
-| ALRT-03 | Phase 1 | Pending |
-| ALRT-04 | Phase 1 | Pending |
+| ALRT-01 | Phase 1 | Complete |
+| ALRT-02 | Phase 1 | Complete |
+| ALRT-03 | Phase 1 | Complete |
+| ALRT-04 | Phase 1 | Complete |
 | SENT-01 | Phase 2 | Pending |
 | SENT-02 | Phase 2 | Pending |
 | SENT-03 | Phase 2 | Pending |
