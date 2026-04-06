@@ -7,8 +7,8 @@
 
 ### Infrastructure
 
-- [ ] **INF-01**: System provides a DuckDB OLAP warehouse with Snowflake schema (internal_factors, external_factors, sentiment_signals, trends_signals, macro_sentiment, signal_log tables) using standard SQL-92 types only
-- [ ] **INF-02**: All database access routes through a repository abstraction layer — no raw SQL scattered in strategy code; migration to TimescaleDB requires only a connection string change (INF-010)
+- [x] **INF-01**: System provides a DuckDB OLAP warehouse with Snowflake schema (internal_factors, external_factors, sentiment_signals, trends_signals, macro_sentiment, signal_log tables) using standard SQL-92 types only
+- [x] **INF-02**: All database access routes through a repository abstraction layer — no raw SQL scattered in strategy code; migration to TimescaleDB requires only a connection string change (INF-010)
 - [ ] **INF-03**: System ingests real-time US equity data via Alpaca WebSocket (SIP feed) with exponential-backoff reconnect and yfinance fallback on disconnect
 - [ ] **INF-04**: System bulk-loads historical daily OHLCV via Alpaca (5+ years) supplemented by yfinance one-time backfill for pre-2020 data; all data stored in DuckDB, never re-fetched
 - [ ] **INF-05**: System applies Z-score normalisation to all numerical features; parameters fitted on training window and frozen for inference, refit each retraining cycle
@@ -146,8 +146,8 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| INF-01 | Phase 1 | Pending |
-| INF-02 | Phase 1 | Pending |
+| INF-01 | Phase 1 | Complete |
+| INF-02 | Phase 1 | Complete |
 | INF-03 | Phase 1 | Pending |
 | INF-04 | Phase 1 | Pending |
 | INF-05 | Phase 1 | Pending |

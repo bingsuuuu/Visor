@@ -11,8 +11,8 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 **Milestone:** v1.0 — Full build
 **Active phase:** Phase 1 — Data Infrastructure
-**Current Plan:** 2 of 6
-**Last action:** Completed 01-01 (project scaffold)
+**Current Plan:** 3 of 6
+**Last action:** Completed 01-02 (DuckDB schema and repository layer)
 
 ## Phase Progress
 
@@ -27,12 +27,12 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 ## Last Session
 
-**Stopped at:** Completed 01-01-PLAN.md (project scaffold)
-**Resume file:** .planning/phases/01-data-infrastructure/01-02-PLAN.md
+**Stopped at:** Completed 01-02-PLAN.md (DuckDB schema and repository layer)
+**Resume file:** .planning/phases/01-data-infrastructure/01-03-PLAN.md
 
 ## Next Action
 
-Execute 01-02-PLAN.md — DuckDB schema (6 tables) and repository abstraction layer.
+Execute 01-03-PLAN.md — next plan in phase 1 data infrastructure.
 
 ## Decisions
 
@@ -40,13 +40,18 @@ Execute 01-02-PLAN.md — DuckDB schema (6 tables) and repository abstraction la
 - **[01-01]** All secret access centralised in Settings class — no direct os.environ calls outside config.py
 - **[01-01]** config.yaml holds static operational config; .env holds runtime secrets — clean separation of concerns
 - **[01-01]** src-layout (PEP 517) chosen for clean import isolation during development and packaging
+- **[01-02]** SQL-92 types only (VARCHAR, TIMESTAMP, DOUBLE, BIGINT, BOOLEAN) ensures TimescaleDB migration is a connection-string swap
+- **[01-02]** Single DuckDB connection per process (single-writer model) — all access routed through ApexRepository
+- **[01-02]** INSERT OR IGNORE deduplication chosen over UPSERT to avoid unintentional overwrites of historical data
+- **[01-02]** Repository pattern enforced — no raw conn.execute() outside schema.py and repository.py
 
 ## Performance Metrics
 
 | Phase | Plan | Duration | Tasks | Files |
 |-------|------|----------|-------|-------|
 | 01 | 01 | 2min | 2 | 14 |
+| 01 | 02 | 12min | 2 | 4 |
 
 ---
 *Initialized: 2026-04-03*
-*Last updated: 2026-04-06*
+*Last updated: 2026-04-06T15:00:00Z*
