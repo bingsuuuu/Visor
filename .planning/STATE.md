@@ -4,13 +4,13 @@ milestone: v1.0
 milestone_name: milestone
 current_plan: 5 of 6
 status: unknown
-stopped_at: Completed 01-05-PLAN.md (preprocessing pipeline)
-last_updated: "2026-04-08T15:23:08.220Z"
+stopped_at: Completed 01-04-PLAN.md (data ingest pipelines — Alpaca WebSocket live stream + historical bulk loader)
+last_updated: "2026-04-08T15:29:59.210Z"
 progress:
   total_phases: 1
   completed_phases: 0
   total_plans: 6
-  completed_plans: 4
+  completed_plans: 5
 ---
 
 # STATE.md — APEX
@@ -42,7 +42,7 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 ## Last Session
 
-**Stopped at:** Completed 01-05-PLAN.md (preprocessing pipeline)
+**Stopped at:** Completed 01-04-PLAN.md (data ingest pipelines — Alpaca WebSocket live stream + historical bulk loader)
 **Resume file:** None
 
 ## Next Action
@@ -62,6 +62,9 @@ Execute 01-06-PLAN.md — next plan in phase 1 data infrastructure.
 - [Phase 01-03]: secrets.py re-exports Settings from config.py — single source of truth, no duplication
 - [Phase 01-03]: halt_event is module-level asyncio.Event so any importer can check is_set() without coupling to the bot
 - [Phase 01-03]: send_alert() swallows all Telegram exceptions — alert failures must never crash the main trading loop
+- **[01-04]** Backoff resets only after clean stream.run() return — not on connection attempt — ensures doubling persists through rapid reconnects
+- **[01-04]** asyncio.Queue pattern: all DuckDB writes from WebSocket callbacks go through queue drained by single consumer coroutine
+- **[01-04]** yfinance_backfill uses one batched yf.download() call for all tickers — not a per-ticker loop
 - [Phase 01-05]: Scaler fit-once-freeze: StandardScaler fitted on training window only; inference always uses load_scaler() + transform_features() to prevent data leakage
 - [Phase 01-05]: ICA batch guard: ValueError raised when row count < 2 * n_components to prevent silent ICA failure on small inference batches
 - [Phase 01-05]: All preprocessing functions are pure (copy-on-write) — no DataFrame mutation, enabling safe reuse in any context
@@ -77,5 +80,6 @@ Execute 01-06-PLAN.md — next plan in phase 1 data infrastructure.
 *Initialized: 2026-04-03*
 *Last updated: 2026-04-06T15:00:00Z*
 | Phase 01 P03 | 321s | 2 tasks | 5 files |
+| 01 | 04 | 12min | 2 | 4 |
 | Phase 01 P05 | 8 | 2 tasks | 2 files |
 
