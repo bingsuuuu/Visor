@@ -12,7 +12,7 @@ APEX is built in six phases that follow a strict dependency chain: first the dat
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [x] **Phase 1: Data Infrastructure** - DuckDB warehouse, Alpaca ingest, preprocessing pipelines, backtesting harness, secrets management, Telegram alerting foundation (completed 2026-04-08)
+- [x] **Phase 1: Data Infrastructure** - DuckDB warehouse, Alpaca ingest, preprocessing pipelines, backtesting harness, secrets management, Telegram alerting foundation (completed 2026-04-08)
 - [ ] **Phase 2: Sentiment Pipeline** - All 8 sentiment sources scored locally by FinBERT, resilience layer, composite score with re-normalisation on source failure
 - [ ] **Phase 3: Logic Engine** - Regime classifier, ML ensemble + transfer learning, all three strategies, staged signal queue and Mode 1 confirmation flow
 - [ ] **Phase 4: Intelligence Layer** - LLM narration, event severity classification, sentiment decay enforcement, LLM cost cap; cloud VPS deploy, IBKR integration, DB and secrets migration
@@ -31,15 +31,16 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Historical bulk load completes without re-fetching already-stored records; pre-2020 gap is filled via yfinance one-time backfill
   4. Walk-forward backtest runs a minimum of 4 test periods and returns aggregate performance metrics with 0.025% commission baked in
   5. Telegram bot delivers CRITICAL, WARNING, and INFO alerts to the operator channel; /halt and /status commands respond correctly
-**Plans**: 6 plans
+**Plans**: 7 plans
 
 Plans:
-- [x] 01-01-PLAN.md � Project scaffold: package layout, config, Makefile, secrets abstraction
-- [ ] 01-02-PLAN.md � DuckDB schema (6 tables) and repository abstraction layer
-- [ ] 01-03-PLAN.md � Telegram alerting foundation: send_alert, /halt, /status, severity routing
-- [ ] 01-04-PLAN.md � Data ingest: Alpaca WebSocket with exponential backoff + historical bulk load
-- [ ] 01-05-PLAN.md � Preprocessing pipeline: Z-score, ICA+Wavelet denoising, VIF feature selection
-- [ ] 01-06-PLAN.md � Walk-forward backtest harness, PDT counter, session entrypoint (main.py)
+- [x] 01-01-PLAN.md — Project scaffold: package layout, config, Makefile, secrets abstraction
+- [ ] 01-02-PLAN.md — DuckDB schema (6 tables) and repository abstraction layer
+- [ ] 01-03-PLAN.md — Telegram alerting foundation: send_alert, /halt, /status, severity routing
+- [ ] 01-04-PLAN.md — Data ingest: Alpaca WebSocket with exponential backoff + historical bulk load
+- [ ] 01-05-PLAN.md — Preprocessing pipeline: Z-score, ICA+Wavelet denoising, VIF feature selection
+- [ ] 01-06-PLAN.md — Walk-forward backtest harness, PDT counter, session entrypoint (main.py)
+- [ ] 01-07-PLAN.md — Gap closure: APScheduler daily P&L and weekly digest alerts (ALRT-03)
 
 ### Phase 2: Sentiment Pipeline
 **Goal**: All eight sentiment sources are collected, scored by FinBERT locally, and persisted to the warehouse each session; composite score degrades gracefully when any source fails
@@ -105,7 +106,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Data Infrastructure | 6/6 | Complete   | 2026-04-08 |
+| 1. Data Infrastructure | 6/7 | Gap closure | 2026-04-08 |
 | 2. Sentiment Pipeline | 0/TBD | Not started | - |
 | 3. Logic Engine | 0/TBD | Not started | - |
 | 4. Intelligence Layer | 0/TBD | Not started | - |
