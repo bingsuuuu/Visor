@@ -73,3 +73,60 @@ def test_transform_uses_transform_not_fit_transform():
     inference_df["close"] = inference_df["close"] + 1000  # drastically different
     transform_features(inference_df, scaler, FEATURE_COLS)
     np.testing.assert_array_equal(scaler.mean_, train_mean)
+
+
+# --- ICA + Wavelet tests ---
+from apex.data.preprocessing import denoise_ica_wavelet, remove_multicollinear_features
+
+
+def test_denoise_ica_wavelet_returns_same_shape():
+    df = _make_df(200)
+    result = denoise_ica_wavelet(df, FEATURE_COLS, n_components=5)
+    assert result.shape == df.shape
+    assert list(result.columns) == list(df.columns)
+
+
+def test_denoise_ica_wavelet_does_not_modify_input():
+    df = _make_df(200)
+    original_close = df["close"].copy()
+    denoise_ica_wavelet(df, FEATURE_COLS, n_components=5)
+    pd.testing.assert_series_equal(df["close"], original_close)
+
+
+def test_denoise_ica_wavelet_raises_on_insufficient_rows():
+    df = _make_df(5)  # way too few rows
+    with pytest.raises(ValueError, match="Too few rows"):
+        denoise_ica_wavelet(df, FEATURE_COLS, n_components=5)
+
+
+def test_remove_multicollinear_features_drops_high_vif():
+    """Highly correlated features should be dropped."""
+    rng = np.random.default_rng(42)
+    n = 100
+    base = rng.normal(0, 1, n)
+    df = pd.DataFrame({
+        "a": base,
+        "b": base + rng.normal(0, 0.001, n),  # near-perfect collinear with a
+        "c": rng.normal(0, 1, n),               # independent
+    })
+    reduced, dropped = remove_multicollinear_features(df, ["a", "b", "c"], vif_threshold=10.0)
+    assert len(dropped) >= 1, "Should have dropped at least one collinear feature"
+    assert "a" in reduced.columns or "b" in reduced.columns, "At least one of a/b should survive"
+
+
+def test_remove_multicollinear_returns_pure_tuple():
+    """Output must be (DataFrame, list[str])."""
+    df = _make_df(50)
+    result = remove_multicollinear_features(df, FEATURE_COLS, vif_threshold=10.0)
+    assert isinstance(result, tuple)
+    assert len(result) == 2
+    reduced_df, dropped_cols = result
+    assert isinstance(reduced_df, pd.DataFrame)
+    assert isinstance(dropped_cols, list)
+
+
+def test_remove_multicollinear_does_not_modify_input():
+    df = _make_df(50)
+    original_cols = list(df.columns)
+    remove_multicollinear_features(df, FEATURE_COLS)
+    assert list(df.columns) == original_cols
