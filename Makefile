@@ -1,13 +1,15 @@
 .PHONY: start ingest backtest test clean
 
+PYTHONPATH := src
+
 start:
-	python -m apex.main
+	PYTHONPATH=$(PYTHONPATH) python -m apex.main
 
 ingest:
-	python -m apex.main --ingest-only
+	PYTHONPATH=$(PYTHONPATH) python -m apex.main --ingest-only
 
 backtest:
-	python -m apex.backtest
+	PYTHONPATH=$(PYTHONPATH) python -m apex.backtest
 
 test:
 	pytest src/ tests/ -v
