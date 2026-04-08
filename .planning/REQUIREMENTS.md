@@ -14,9 +14,9 @@
 - [x] **INF-05**: System applies Z-score normalisation to all numerical features; parameters fitted on training window and frozen for inference, refit each retraining cycle
 - [x] **INF-06**: System applies ICA + Wavelet denoising as a batch preprocessing step on training data (not at inference time)
 - [x] **INF-07**: System reduces feature multicollinearity via VIF analysis and correlation thresholding before model training
-- [ ] **INF-08**: System runs walk-forward backtesting with 252-day training window, 63-day test window, 21-day step size, minimum 4 test periods; results reported as aggregate across all windows with 0.025% commission baked in
+- [x] **INF-08**: System runs walk-forward backtesting with 252-day training window, 63-day test window, 21-day step size, minimum 4 test periods; results reported as aggregate across all windows with 0.025% commission baked in
 - [x] **INF-09**: All API keys and secrets accessed via python-dotenv config interface; .env excluded from version control; abstraction layer allows migration to AWS Secrets Manager at Phase 3 without code changes
-- [ ] **INF-10**: System displays informational PDT counter (rolling 5-day day trades used) in Mode 1 Advisory — display only, no enforcement
+- [x] **INF-10**: System displays informational PDT counter (rolling 5-day day trades used) in Mode 1 Advisory — display only, no enforcement
 
 ### Sentiment Pipeline
 
@@ -153,9 +153,9 @@
 | INF-05 | Phase 1 | Complete |
 | INF-06 | Phase 1 | Complete |
 | INF-07 | Phase 1 | Complete |
-| INF-08 | Phase 1 | Pending |
+| INF-08 | Phase 1 | Complete |
 | INF-09 | Phase 1 | Complete |
-| INF-10 | Phase 1 | Pending |
+| INF-10 | Phase 1 | Complete |
 | ALRT-01 | Phase 1 | Complete |
 | ALRT-02 | Phase 1 | Complete |
 | ALRT-03 | Phase 1 | Complete |

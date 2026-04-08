@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_plan: 5 of 6
-status: unknown
-stopped_at: Completed 01-04-PLAN.md (data ingest pipelines — Alpaca WebSocket live stream + historical bulk loader)
-last_updated: "2026-04-08T15:29:59.210Z"
+current_plan: 6 of 6
+status: phase_complete
+stopped_at: Completed 01-06-PLAN.md (backtest harness, PDT counter, session entrypoint main.py)
+last_updated: "2026-04-08T15:40:32.280Z"
 progress:
   total_phases: 1
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 6
-  completed_plans: 5
+  completed_plans: 6
 ---
 
 # STATE.md — APEX
@@ -25,15 +25,15 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 ## Current Status
 
 **Milestone:** v1.0 — Full build
-**Active phase:** Phase 1 — Data Infrastructure
-**Current Plan:** 5 of 6
-**Last action:** Completed 01-05 (preprocessing pipeline — Z-score normalisation, ICA+Wavelet denoising, VIF feature selection)
+**Active phase:** Phase 1 — Data Infrastructure (COMPLETE)
+**Current Plan:** 6 of 6
+**Last action:** Completed 01-06 (backtest harness, PDT counter, session entrypoint main.py — Phase 1 integration complete)
 
 ## Phase Progress
 
 | Phase | Status | Started | Completed |
 |-------|--------|---------|-----------|
-| 1. Data Infrastructure | In Progress | 2026-04-06 | - |
+| 1. Data Infrastructure | Complete | 2026-04-06 | 2026-04-08 |
 | 2. Sentiment Pipeline | Not started | - | - |
 | 3. Logic Engine | Not started | - | - |
 | 4. Intelligence Layer | Not started | - | - |
@@ -42,12 +42,12 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 ## Last Session
 
-**Stopped at:** Completed 01-04-PLAN.md (data ingest pipelines — Alpaca WebSocket live stream + historical bulk loader)
+**Stopped at:** Completed 01-06-PLAN.md (backtest harness, PDT counter, session entrypoint main.py)
 **Resume file:** None
 
 ## Next Action
 
-Execute 01-06-PLAN.md — next plan in phase 1 data infrastructure.
+Phase 1 complete. Begin Phase 2 — Sentiment Pipeline (discuss-phase, then plan-phase, then execute-phase).
 
 ## Decisions
 
@@ -68,6 +68,8 @@ Execute 01-06-PLAN.md — next plan in phase 1 data infrastructure.
 - [Phase 01-05]: Scaler fit-once-freeze: StandardScaler fitted on training window only; inference always uses load_scaler() + transform_features() to prevent data leakage
 - [Phase 01-05]: ICA batch guard: ValueError raised when row count < 2 * n_components to prevent silent ICA failure on small inference batches
 - [Phase 01-05]: All preprocessing functions are pure (copy-on-write) — no DataFrame mutation, enabling safe reuse in any context
+- [Phase 01-06]: Fixed 252-day rolling window in walk_forward_windows — not expanding; sklearn TimeSeriesSplit explicitly avoided per INF-08
+- [Phase 01-06]: PYTHONPATH=src added to Makefile — pip install -e . fails on Python 3.14 with setuptools.backends.legacy
 
 ## Performance Metrics
 
@@ -82,4 +84,5 @@ Execute 01-06-PLAN.md — next plan in phase 1 data infrastructure.
 | Phase 01 P03 | 321s | 2 tasks | 5 files |
 | 01 | 04 | 12min | 2 | 4 |
 | Phase 01 P05 | 8 | 2 tasks | 2 files |
+| Phase 01 P06 | 6min | 2 tasks | 6 files |
 

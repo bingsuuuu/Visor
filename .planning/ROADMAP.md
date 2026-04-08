@@ -12,7 +12,7 @@ APEX is built in six phases that follow a strict dependency chain: first the dat
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Data Infrastructure** - DuckDB warehouse, Alpaca ingest, preprocessing pipelines, backtesting harness, secrets management, Telegram alerting foundation
+- [x] **Phase 1: Data Infrastructure** - DuckDB warehouse, Alpaca ingest, preprocessing pipelines, backtesting harness, secrets management, Telegram alerting foundation (completed 2026-04-08)
 - [ ] **Phase 2: Sentiment Pipeline** - All 8 sentiment sources scored locally by FinBERT, resilience layer, composite score with re-normalisation on source failure
 - [ ] **Phase 3: Logic Engine** - Regime classifier, ML ensemble + transfer learning, all three strategies, staged signal queue and Mode 1 confirmation flow
 - [ ] **Phase 4: Intelligence Layer** - LLM narration, event severity classification, sentiment decay enforcement, LLM cost cap; cloud VPS deploy, IBKR integration, DB and secrets migration
@@ -105,7 +105,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Data Infrastructure | 4/6 | In Progress|  |
+| 1. Data Infrastructure | 6/6 | Complete   | 2026-04-08 |
 | 2. Sentiment Pipeline | 0/TBD | Not started | - |
 | 3. Logic Engine | 0/TBD | Not started | - |
 | 4. Intelligence Layer | 0/TBD | Not started | - |
