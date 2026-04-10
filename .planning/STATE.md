@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_plan: 6 of 6
-status: phase_complete
-stopped_at: Completed 01-06-PLAN.md (backtest harness, PDT counter, session entrypoint main.py)
-last_updated: "2026-04-08T15:40:32.280Z"
+status: unknown
+stopped_at: Completed 01-07-PLAN.md (APScheduler scheduled alerts for ALRT-03)
+last_updated: "2026-04-10T16:21:04.958Z"
 progress:
   total_phases: 1
   completed_phases: 1
-  total_plans: 6
-  completed_plans: 6
+  total_plans: 7
+  completed_plans: 7
 ---
 
 # STATE.md — APEX
@@ -42,7 +42,7 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 ## Last Session
 
-**Stopped at:** Completed 01-06-PLAN.md (backtest harness, PDT counter, session entrypoint main.py)
+**Stopped at:** Completed 01-07-PLAN.md (APScheduler scheduled alerts for ALRT-03)
 **Resume file:** None
 
 ## Next Action
@@ -70,6 +70,8 @@ Phase 1 complete. Begin Phase 2 — Sentiment Pipeline (discuss-phase, then plan
 - [Phase 01-05]: All preprocessing functions are pure (copy-on-write) — no DataFrame mutation, enabling safe reuse in any context
 - [Phase 01-06]: Fixed 252-day rolling window in walk_forward_windows — not expanding; sklearn TimeSeriesSplit explicitly avoided per INF-08
 - [Phase 01-06]: PYTHONPATH=src added to Makefile — pip install -e . fails on Python 3.14 with setuptools.backends.legacy
+- [Phase 01-07]: create_scheduler() is a pure factory — no scheduler.start() inside; caller owns lifecycle to avoid event loop coupling
+- [Phase 01-07]: scheduler.shutdown(wait=False) placed before bot_app.stop() so APScheduler releases asyncio handles before event loop exits
 
 ## Performance Metrics
 
@@ -85,4 +87,5 @@ Phase 1 complete. Begin Phase 2 — Sentiment Pipeline (discuss-phase, then plan
 | 01 | 04 | 12min | 2 | 4 |
 | Phase 01 P05 | 8 | 2 tasks | 2 files |
 | Phase 01 P06 | 6min | 2 tasks | 6 files |
+| Phase 01 P07 | 4min | 2 tasks | 3 files |
 
