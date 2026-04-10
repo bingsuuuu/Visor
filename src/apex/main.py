@@ -92,7 +92,7 @@ async def run_session(dry_run: bool = False, ingest_only: bool = False) -> None:
         log.info("session_startup", pdt_rolling_5d=pdt_count, mode="Mode1-Advisory-Paper")
 
         # Start Telegram bot in background
-        from apex.infra.alerting import build_bot, send_alert, AlertLevel, halt_event
+        from apex.infra.alerting import build_bot, send_alert, AlertLevel, halt_event, create_scheduler
         bot_app = build_bot(settings.telegram_bot_token)
         bot_app.bot_data["repo"] = repo
 
@@ -103,12 +103,18 @@ async def run_session(dry_run: bool = False, ingest_only: bool = False) -> None:
                 f"APEX session open. Tickers: {', '.join(tickers)}. PDT(5d): {pdt_count}. Mode: Mode1-Advisory-Paper."
             )
 
+            # Start APScheduler — daily P&L at 16:05 ET, weekly digest Sunday (ALRT-03)
+            scheduler = create_scheduler(bot_app.bot, settings.telegram_chat_id)
+            scheduler.start()
+            log.info("scheduler_started")
+
             log.info("session_open", tickers=tickers, pdt_count=pdt_count)
             # Phase 1: no live trading loop — session open confirmed, exit cleanly
             await send_alert(
                 bot_app.bot, settings.telegram_chat_id, AlertLevel.INFO,
                 "Phase 1 session open complete. Awaiting Phase 3 strategy engine."
             )
+            scheduler.shutdown(wait=False)
             await bot_app.stop()
 
     finally:
