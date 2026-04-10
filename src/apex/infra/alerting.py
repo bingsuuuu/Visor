@@ -7,6 +7,8 @@ from typing import TYPE_CHECKING
 
 from telegram import Bot, Update
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes, Application
+from apscheduler.schedulers.asyncio import AsyncIOScheduler
+from apscheduler.triggers.cron import CronTrigger
 
 if TYPE_CHECKING:
     from apex.data.repository import ApexRepository
@@ -73,3 +75,39 @@ def build_bot(token: str) -> Application:
     app.add_handler(CommandHandler("status", status_handler))
     log.info("telegram_bot_built")
     return app
+
+
+def create_scheduler(bot: Bot, chat_id: str) -> AsyncIOScheduler:
+    """Create and configure the APScheduler instance with ALRT-03 digest jobs.
+
+    Jobs registered:
+    - Daily P&L INFO alert at 16:05 ET Mon-Fri
+    - Weekly performance digest INFO alert every Sunday
+
+    Caller is responsible for scheduler.start() and scheduler.shutdown().
+    """
+    scheduler = AsyncIOScheduler()
+
+    async def _daily_pnl_alert() -> None:
+        await send_alert(bot, chat_id, AlertLevel.INFO, "Daily P&L digest: N/A (Phase 3+). Session active.")
+
+    async def _weekly_digest_alert() -> None:
+        await send_alert(bot, chat_id, AlertLevel.INFO, "Weekly performance digest: N/A (Phase 3+). System healthy.")
+
+    scheduler.add_job(
+        _daily_pnl_alert,
+        CronTrigger(day_of_week="mon-fri", hour=16, minute=5, timezone="America/New_York"),
+        id="daily_pnl",
+        name="Daily P&L digest",
+        replace_existing=True,
+    )
+    scheduler.add_job(
+        _weekly_digest_alert,
+        CronTrigger(day_of_week="sun", hour=20, minute=0, timezone="America/New_York"),
+        id="weekly_digest",
+        name="Weekly performance digest",
+        replace_existing=True,
+    )
+
+    log.info("scheduler_configured", jobs=["daily_pnl", "weekly_digest"])
+    return scheduler

@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from apex.infra.alerting import (
     AlertLevel, send_alert, halt_handler, status_handler,
-    build_bot, halt_event
+    build_bot, halt_event, create_scheduler
 )
 
 
@@ -77,5 +77,63 @@ def test_build_bot_registers_handlers():
     with patch("apex.infra.alerting.ApplicationBuilder") as mock_builder:
         mock_app = MagicMock()
         mock_builder.return_value.token.return_value.build.return_value = mock_app
-        result = build_bot("fake_token")
+        build_bot("fake_token")
         assert mock_app.add_handler.call_count == 2
+
+
+def test_create_scheduler_registers_two_jobs():
+    """create_scheduler() must register exactly 2 jobs without starting the scheduler."""
+    bot = AsyncMock()
+    scheduler = create_scheduler(bot, "123")
+    assert len(scheduler.get_jobs()) == 2
+    job_ids = {job.id for job in scheduler.get_jobs()}
+    assert "daily_pnl" in job_ids
+    assert "weekly_digest" in job_ids
+
+
+def test_create_scheduler_daily_job_trigger():
+    """Daily P&L job must be a CronTrigger targeting 16:05 ET Mon-Fri."""
+    bot = AsyncMock()
+    scheduler = create_scheduler(bot, "123")
+    daily_job = next(j for j in scheduler.get_jobs() if j.id == "daily_pnl")
+    trigger_repr = str(daily_job.trigger)
+    assert "mon-fri" in trigger_repr
+    assert "16" in trigger_repr
+    assert "5" in trigger_repr
+
+
+def test_create_scheduler_weekly_job_trigger():
+    """Weekly digest job must be a CronTrigger targeting Sunday."""
+    bot = AsyncMock()
+    scheduler = create_scheduler(bot, "123")
+    weekly_job = next(j for j in scheduler.get_jobs() if j.id == "weekly_digest")
+    trigger_repr = str(weekly_job.trigger)
+    assert "sun" in trigger_repr
+
+
+@pytest.mark.asyncio
+async def test_daily_pnl_job_calls_send_alert():
+    """Daily P&L job function must call send_alert with AlertLevel.INFO."""
+    bot = AsyncMock()
+    chat_id = "456"
+    scheduler = create_scheduler(bot, chat_id)
+    daily_job = next(j for j in scheduler.get_jobs() if j.id == "daily_pnl")
+    await daily_job.func()
+    bot.send_message.assert_awaited_once()
+    call_text = bot.send_message.call_args.kwargs["text"]
+    assert call_text.startswith("[INFO]")
+    assert "P&L" in call_text
+
+
+@pytest.mark.asyncio
+async def test_weekly_digest_job_calls_send_alert():
+    """Weekly digest job function must call send_alert with AlertLevel.INFO."""
+    bot = AsyncMock()
+    chat_id = "456"
+    scheduler = create_scheduler(bot, chat_id)
+    weekly_job = next(j for j in scheduler.get_jobs() if j.id == "weekly_digest")
+    await weekly_job.func()
+    bot.send_message.assert_awaited_once()
+    call_text = bot.send_message.call_args.kwargs["text"]
+    assert call_text.startswith("[INFO]")
+    assert "digest" in call_text.lower()
