@@ -52,7 +52,14 @@ Plans:
   2. Grok x_search returns a directional score per ticker per session and is stored; cost stays near $0.05/day
   3. Google Trends 7-day delta and Fear & Greed score are stored in their respective tables each session; Extreme Fear suppresses bullish entries, Extreme Greed adds +0.05 DA penalty
   4. When any single source fails, the composite score recomputes from remaining sources with re-normalised weights; no source failure causes a session abort
-**Plans**: TBD
+**Plans**: 5 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — Foundation: FinBERT singleton, SentimentCollector protocol, Settings extension, requirements.txt
+- [ ] 02-02-PLAN.md — News collectors: Alpaca News, Finnhub news, Finnhub social (SENT-01)
+- [ ] 02-03-PLAN.md — Social collectors: StockTwits, Reddit PRAW with asyncpraw (SENT-02)
+- [ ] 02-04-PLAN.md — Auxiliary collectors: Grok x_search, Google Trends, Fear & Greed (SENT-03, SENT-04, SENT-05)
+- [ ] 02-05-PLAN.md — Pipeline orchestrator + main.py wiring: collect_all_sentiment() (SENT-06)
 
 ### Phase 3: Logic Engine
 **Goal**: The regime classifier, ML ensemble with DTW transfer voting, and all three trading strategies are operational; qualifying signals are staged pre-session and routed to the operator via Telegram for Mode 1 confirmation
@@ -118,7 +125,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Data Infrastructure | 7/7 | Complete   | 2026-04-10 |
-| 2. Sentiment Pipeline | 0/TBD | Not started | - |
+| 2. Sentiment Pipeline | 0/5 | Not started | - |
 | 3. Logic Engine | 0/TBD | Not started | - |
 | 4. Intelligence Layer | 0/TBD | Not started | - |
 | 5. Safety Layer | 0/TBD | Not started | - |
