@@ -104,6 +104,12 @@
 - [ ] **AUTO-01**: Mode 2 Autonomous unlock gate requires: Phase 4 fully complete, minimum 3 months paper trading, Sharpe ratio >1.2, directional accuracy >52%; must be enabled manually per session; never auto-starts on boot
 - [ ] **AUTO-02**: In Mode 2, PDT rolling 5-day counter enforced at infrastructure level before every intraday order on sub-$25k Alpaca accounts
 
+### Web Dashboard
+
+- [ ] **DASH-01**: FastAPI backend exposes REST/WebSocket endpoints over DuckDB; dashboard displays live P&L, open positions, and trade log with real-time updates (no page reload)
+- [ ] **DASH-02**: Sentiment scores, regime state, and DA scores are visible per-session and per-ticker on the dashboard
+- [ ] **DASH-03**: Halt, status, and system health controls are accessible from the UI with the same effect as Telegram commands
+
 ### Observability
 
 - [ ] **OBS-01**: Redis manages live state in Phase 4; Prometheus + Grafana provide system observability dashboard
@@ -204,13 +210,16 @@
 | EXE-02 | Phase 5 | Pending |
 | EXE-03 | Phase 5 | Pending |
 | EXE-04 | Phase 5 | Pending |
-| AUTO-01 | Phase 6 | Pending |
-| AUTO-02 | Phase 6 | Pending |
-| OBS-01 | Phase 6 | Pending |
+| DASH-01 | Phase 6 | Pending |
+| DASH-02 | Phase 6 | Pending |
+| DASH-03 | Phase 6 | Pending |
+| AUTO-01 | Phase 7 | Pending |
+| AUTO-02 | Phase 7 | Pending |
+| OBS-01 | Phase 7 | Pending |
 
 **Coverage:**
-- v1 requirements: 61 total
-- Mapped to phases: 61
+- v1 requirements: 64 total
+- Mapped to phases: 64
 - Unmapped: 0 ✓
 
 ---
