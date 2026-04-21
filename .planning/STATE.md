@@ -38,7 +38,8 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 | 3. Logic Engine | Not started | - | - |
 | 4. Intelligence Layer | Not started | - | - |
 | 5. Safety Layer | Not started | - | - |
-| 6. Autonomous Unlock | Not started | - | - |
+| 6. Web Dashboard | Not started | - | - |
+| 7. Autonomous Unlock | Not started | - | - |
 
 ## Last Session
 
@@ -48,6 +49,12 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 ## Next Action
 
 Phase 1 complete. Begin Phase 2 — Sentiment Pipeline (discuss-phase, then plan-phase, then execute-phase).
+
+## Accumulated Context
+
+### Roadmap Evolution
+- Phase 6 added: Web Dashboard (FastAPI + React) — inserted before Autonomous Unlock so system is fully observable before going autonomous
+- Autonomous Unlock renumbered Phase 6 → Phase 7
 
 ## Decisions
 

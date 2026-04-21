@@ -2,7 +2,7 @@
 
 ## Overview
 
-APEX is built in six phases that follow a strict dependency chain: first the data plumbing and alerting foundation, then the sentiment pipeline that feeds it, then the regime classifier and ML ensemble that produces signals, then the cloud deployment and LLM intelligence layer that makes it production-grade, then the safety and risk enforcement layer that makes it trustworthy, and finally the autonomous unlock gate that lets Mode 2 operate. Nothing executes autonomously until the full stack is proven safe.
+APEX is built in seven phases that follow a strict dependency chain: first the data plumbing and alerting foundation, then the sentiment pipeline that feeds it, then the regime classifier and ML ensemble that produces signals, then the cloud deployment and LLM intelligence layer that makes it production-grade, then the safety and risk enforcement layer that makes it trustworthy, then a web dashboard for full observability before going autonomous, and finally the autonomous unlock gate that lets Mode 2 operate. Nothing executes autonomously until the full stack is proven safe.
 
 ## Phases
 
@@ -17,7 +17,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 3: Logic Engine** - Regime classifier, ML ensemble + transfer learning, all three strategies, staged signal queue and Mode 1 confirmation flow
 - [ ] **Phase 4: Intelligence Layer** - LLM narration, event severity classification, sentiment decay enforcement, LLM cost cap; cloud VPS deploy, IBKR integration, DB and secrets migration
 - [ ] **Phase 5: Safety Layer** - Devil's Advocate adversarial agent, DA veto threshold, position sizing enforcement, amplitude zone filter, volume ceiling, full JSONL audit log, all risk rules, all execution gates
-- [ ] **Phase 6: Autonomous Unlock** - Mode 2 unlock gate, PDT enforcement, Redis state management, Prometheus + Grafana observability
+- [ ] **Phase 6: Web Dashboard** - FastAPI + React dashboard: real-time P&L, positions, trade log, sentiment scores, system health, Telegram command equivalents
+- [ ] **Phase 7: Autonomous Unlock** - Mode 2 unlock gate, PDT enforcement, Redis state management, Prometheus + Grafana observability
 
 ## Phase Details
 
@@ -89,9 +90,19 @@ Plans:
   5. Every event is written atomically to the JSONL audit log with all required fields; no event is missing or partially written; 2-year retention enforced
 **Plans**: TBD
 
-### Phase 6: Autonomous Unlock
-**Goal**: The Mode 2 unlock gate enforces all preconditions; PDT enforcement protects sub-$25k accounts; Redis manages live state; Prometheus and Grafana provide system observability — the system is fully production-hardened
+### Phase 6: Web Dashboard
+**Goal**: A FastAPI + React web dashboard provides full real-time visibility into APEX — P&L, open positions, trade history, sentiment scores, regime state, system health — and exposes all Telegram command equivalents as UI controls
 **Depends on**: Phase 5
+**Requirements**: DASH-01, DASH-02, DASH-03
+**Success Criteria** (what must be TRUE):
+  1. Dashboard displays live P&L, open positions, and trade log sourced from DuckDB; data refreshes without page reload
+  2. Sentiment scores, regime state, and DA scores are visible per-session and per-ticker
+  3. Halt, status, and system health controls are accessible from the UI with the same effect as Telegram commands
+**Plans**: TBD
+
+### Phase 7: Autonomous Unlock
+**Goal**: The Mode 2 unlock gate enforces all preconditions; PDT enforcement protects sub-$25k accounts; Redis manages live state; Prometheus and Grafana provide system observability — the system is fully production-hardened
+**Depends on**: Phase 6
 **Requirements**: AUTO-01, AUTO-02, OBS-01
 **Success Criteria** (what must be TRUE):
   1. Mode 2 cannot be enabled unless Phase 5 is complete, minimum 3 months of paper trading has elapsed, Sharpe ratio exceeds 1.2, and directional accuracy exceeds 52%; it never auto-starts on boot
@@ -102,7 +113,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -111,4 +122,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 3. Logic Engine | 0/TBD | Not started | - |
 | 4. Intelligence Layer | 0/TBD | Not started | - |
 | 5. Safety Layer | 0/TBD | Not started | - |
-| 6. Autonomous Unlock | 0/TBD | Not started | - |
+| 6. Web Dashboard | 0/TBD | Not started | - |
+| 7. Autonomous Unlock | 0/TBD | Not started | - |
