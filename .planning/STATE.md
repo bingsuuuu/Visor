@@ -2,30 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_plan: 02-05
-status: unknown
+current_plan: "02-05"
+status: complete
 stopped_at: Completed 02-05-PLAN.md (sentiment pipeline orchestrator — all 8 sources wired, end-to-end pipeline complete)
-last_updated: "2026-04-22T09:50:39.931Z"
+last_updated: "2026-04-22T09:50:39Z"
 progress:
-  total_phases: 3
+  total_phases: 7
   completed_phases: 2
   total_plans: 12
   completed_plans: 12
----
-
----
-gsd_state_version: 1.0
-milestone: v1.0
-milestone_name: milestone
-current_plan: "02-05"
-status: in_progress
-stopped_at: Completed 02-04-PLAN.md (GrokXSearchCollector, GoogleTrendsCollector, FearGreedCollector — auxiliary collectors complete)
-last_updated: "2026-04-22T09:40:30Z"
-progress:
-  total_phases: 7
-  completed_phases: 1
-  total_plans: 12
-  completed_plans: 11
 ---
 
 # STATE.md — APEX
@@ -40,9 +25,9 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 ## Current Status
 
 **Milestone:** v1.0 — Full build
-**Active phase:** Phase 2 — Sentiment Pipeline (in progress, plan 01 complete)
-**Current Plan:** 02-05
-**Last action:** Completed 02-04 (GrokXSearchCollector $0.05/day cap + GoogleTrendsCollector 7-day delta + FearGreedCollector — eight-source collection layer complete)
+**Active phase:** Phase 2 — Sentiment Pipeline (complete — all 5 plans done)
+**Current Plan:** 02-05 (complete)
+**Last action:** Completed 02-05 (pipeline orchestrator — all 8 sources wired via collect_all_sentiment(), called from run_session() at session open)
 
 ## Phase Progress
 
@@ -63,7 +48,7 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 ## Next Action
 
-Phase 2 Plan 04 complete. Execute Phase 2 Plan 05 — pipeline orchestrator (wire all eight sources, composite score, DB writes).
+Phase 2 complete. Run `/gsd:verify-work 2` or proceed to Phase 3 — Logic Engine.
 
 ## Accumulated Context
 
