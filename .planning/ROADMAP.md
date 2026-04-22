@@ -58,7 +58,7 @@ Plans:
 - [x] 02-01-PLAN.md — Foundation: FinBERT singleton, SentimentCollector protocol, Settings extension, requirements.txt
 - [ ] 02-02-PLAN.md — News collectors: Alpaca News, Finnhub news, Finnhub social (SENT-01)
 - [ ] 02-03-PLAN.md — Social collectors: StockTwits, Reddit PRAW with asyncpraw (SENT-02)
-- [ ] 02-04-PLAN.md — Auxiliary collectors: Grok x_search, Google Trends, Fear & Greed (SENT-03, SENT-04, SENT-05)
+- [x] 02-04-PLAN.md — Auxiliary collectors: Grok x_search, Google Trends, Fear & Greed (SENT-03, SENT-04, SENT-05)
 - [ ] 02-05-PLAN.md — Pipeline orchestrator + main.py wiring: collect_all_sentiment() (SENT-06)
 
 ### Phase 3: Logic Engine
@@ -125,7 +125,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Data Infrastructure | 7/7 | Complete   | 2026-04-10 |
-| 2. Sentiment Pipeline | 3/5 | In Progress|  |
+| 2. Sentiment Pipeline | 4/5 | In Progress|  |
 | 3. Logic Engine | 0/TBD | Not started | - |
 | 4. Intelligence Layer | 0/TBD | Not started | - |
 | 5. Safety Layer | 0/TBD | Not started | - |
