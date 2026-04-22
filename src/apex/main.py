@@ -109,6 +109,12 @@ async def run_session(dry_run: bool = False, ingest_only: bool = False) -> None:
             log.info("scheduler_started")
 
             log.info("session_open", tickers=tickers, pdt_count=pdt_count)
+
+            # Phase 2: Collect sentiment from all 8 sources at session open
+            from apex.sentiment.pipeline import collect_all_sentiment
+            sentiment_result = await collect_all_sentiment(tickers, repo, settings, cfg)
+            log.info("sentiment_complete", **sentiment_result)
+
             # Phase 1: no live trading loop — session open confirmed, exit cleanly
             await send_alert(
                 bot_app.bot, settings.telegram_chat_id, AlertLevel.INFO,
