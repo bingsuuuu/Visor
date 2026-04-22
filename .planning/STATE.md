@@ -2,6 +2,21 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
+current_plan: 02-05
+status: unknown
+stopped_at: Completed 02-05-PLAN.md (sentiment pipeline orchestrator — all 8 sources wired, end-to-end pipeline complete)
+last_updated: "2026-04-22T09:50:39.931Z"
+progress:
+  total_phases: 3
+  completed_phases: 2
+  total_plans: 12
+  completed_plans: 12
+---
+
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
 current_plan: "02-05"
 status: in_progress
 stopped_at: Completed 02-04-PLAN.md (GrokXSearchCollector, GoogleTrendsCollector, FearGreedCollector — auxiliary collectors complete)
@@ -43,7 +58,7 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 ## Last Session
 
-**Stopped at:** Completed 02-04-PLAN.md (GrokXSearchCollector, GoogleTrendsCollector, FearGreedCollector)
+**Stopped at:** Completed 02-05-PLAN.md (sentiment pipeline orchestrator — all 8 sources wired, end-to-end pipeline complete)
 **Resume file:** None
 
 ## Next Action
@@ -93,6 +108,9 @@ Phase 2 Plan 04 complete. Execute Phase 2 Plan 05 — pipeline orchestrator (wir
 - **[02-03]** sub.new() break on first post older than 24h — reverse-chronological order means all subsequent posts are also stale
 - **[02-04]** round(val, 6) in _add_spend prevents floating-point drift: 10 * 0.005 without rounding evaluates to 0.049999... allowing an 11th Grok call past the $0.05/day cap
 - **[02-04]** GoogleTrendsCollector and FearGreedCollector use collect_delta()/collect_score() instead of collect() — intentionally NOT SentimentCollector Protocol, they write to trends_signals and macro_sentiment respectively
+- [Phase 02-05]: Fear & Greed collected once per session (not per ticker) — written to macro_sentiment, gate flags returned in result dict for Phase 3 use
+- [Phase 02-05]: Composite score NOT materialised in pipeline — Phase 3 queries sentiment_signals rows directly at decision time to allow re-weighting
+- [Phase 02-05]: _build_collectors() guards tickers_list[0] access with empty-list check to prevent IndexError on empty watchlist
 
 ## Performance Metrics
 
@@ -113,4 +131,5 @@ Phase 2 Plan 04 complete. Execute Phase 2 Plan 05 — pipeline orchestrator (wir
 | 02 | 02 | 2min | 2 | 4 |
 | 02 | 03 | 2min | 2 | 2 |
 | Phase 02 P04 | 3min | 2 tasks | 3 files |
+| Phase 02 P05 | 226s | 2 tasks | 3 files |
 
