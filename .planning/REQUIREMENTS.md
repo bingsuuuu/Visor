@@ -20,12 +20,12 @@
 
 ### Sentiment Pipeline
 
-- [ ] **SENT-01**: System collects and scores news sentiment from Alpaca News API (Benzinga-powered) and Finnhub news + social endpoints using FinBERT locally; outputs per-ticker polarity score at session open
-- [ ] **SENT-02**: System collects StockTwits bull/bear ratios and Reddit PRAW posts (r/wallstreetbets, r/stocks, r/options, r/investing — top 25–50 posts per session) and scores via FinBERT locally
-- [ ] **SENT-03**: System queries Grok 4.1 Fast x_search once per ticker per session for X/Twitter sentiment summary and directional score (~$0.05/day)
-- [ ] **SENT-04**: System polls Google Trends via pytrends-modern once per session per ticker with 2-second delays and built-in retry/backoff; stores 7-day delta in trends_signals table
-- [ ] **SENT-05**: System polls Fear & Greed Index (alternative.me) once per session; stores score in macro_sentiment table; Extreme Greed >75 adds +0.05 DA penalty; Extreme Fear <25 suppresses new bullish entries
-- [ ] **SENT-06**: All sentiment sources abstracted behind interface layer — any single source failure causes composite score to recompute from remaining sources with re-normalised weights; all sources timestamped and written to sentiment_signals table on ingest
+- [x] **SENT-01**: System collects and scores news sentiment from Alpaca News API (Benzinga-powered) and Finnhub news + social endpoints using FinBERT locally; outputs per-ticker polarity score at session open
+- [x] **SENT-02**: System collects StockTwits bull/bear ratios and Reddit PRAW posts (r/wallstreetbets, r/stocks, r/options, r/investing — top 25–50 posts per session) and scores via FinBERT locally
+- [x] **SENT-03**: System queries Grok 4.1 Fast x_search once per ticker per session for X/Twitter sentiment summary and directional score (~$0.05/day)
+- [x] **SENT-04**: System polls Google Trends via pytrends-modern once per session per ticker with 2-second delays and built-in retry/backoff; stores 7-day delta in trends_signals table
+- [x] **SENT-05**: System polls Fear & Greed Index (alternative.me) once per session; stores score in macro_sentiment table; Extreme Greed >75 adds +0.05 DA penalty; Extreme Fear <25 suppresses new bullish entries
+- [x] **SENT-06**: All sentiment sources abstracted behind interface layer — any single source failure causes composite score to recompute from remaining sources with re-normalised weights; all sources timestamped and written to sentiment_signals table on ingest
 
 ### Alerting
 
@@ -166,12 +166,12 @@
 | ALRT-02 | Phase 1 | Complete |
 | ALRT-03 | Phase 1 | Complete |
 | ALRT-04 | Phase 1 | Complete |
-| SENT-01 | Phase 2 | Pending |
-| SENT-02 | Phase 2 | Pending |
-| SENT-03 | Phase 2 | Pending |
-| SENT-04 | Phase 2 | Pending |
-| SENT-05 | Phase 2 | Pending |
-| SENT-06 | Phase 2 | Pending |
+| SENT-01 | Phase 2 | Complete |
+| SENT-02 | Phase 2 | Complete |
+| SENT-03 | Phase 2 | Complete |
+| SENT-04 | Phase 2 | Complete |
+| SENT-05 | Phase 2 | Complete |
+| SENT-06 | Phase 2 | Complete |
 | REG-01 | Phase 3 | Pending |
 | REG-02 | Phase 3 | Pending |
 | MDL-01 | Phase 3 | Pending |

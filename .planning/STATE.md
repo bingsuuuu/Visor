@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_plan: Not started
-status: unknown
-stopped_at: Completed 01-07-PLAN.md (APScheduler scheduled alerts for ALRT-03)
-last_updated: "2026-04-10T16:24:07.278Z"
+current_plan: "02-02"
+status: in_progress
+stopped_at: Completed 02-01-PLAN.md (sentiment foundation — FinBERT, Protocol, Settings extension)
+last_updated: "2026-04-22T17:29:30Z"
 progress:
-  total_phases: 1
+  total_phases: 7
   completed_phases: 1
-  total_plans: 7
-  completed_plans: 7
+  total_plans: 12
+  completed_plans: 8
 ---
 
 # STATE.md — APEX
@@ -25,16 +25,16 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 ## Current Status
 
 **Milestone:** v1.0 — Full build
-**Active phase:** Phase 1 — Data Infrastructure (COMPLETE)
-**Current Plan:** Not started
-**Last action:** Completed 01-06 (backtest harness, PDT counter, session entrypoint main.py — Phase 1 integration complete)
+**Active phase:** Phase 2 — Sentiment Pipeline (in progress, plan 01 complete)
+**Current Plan:** 02-02
+**Last action:** Completed 02-01 (FinBERT singleton, SentimentCollector Protocol, Settings extension — sentiment foundation ready)
 
 ## Phase Progress
 
 | Phase | Status | Started | Completed |
 |-------|--------|---------|-----------|
 | 1. Data Infrastructure | Complete | 2026-04-06 | 2026-04-08 |
-| 2. Sentiment Pipeline | Not started | - | - |
+| 2. Sentiment Pipeline | In progress | 2026-04-22 | - |
 | 3. Logic Engine | Not started | - | - |
 | 4. Intelligence Layer | Not started | - | - |
 | 5. Safety Layer | Not started | - | - |
@@ -43,12 +43,12 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 ## Last Session
 
-**Stopped at:** Completed 01-07-PLAN.md (APScheduler scheduled alerts for ALRT-03)
+**Stopped at:** Completed 02-01-PLAN.md (FinBERT singleton, SentimentCollector Protocol, Settings extension)
 **Resume file:** None
 
 ## Next Action
 
-Phase 1 complete. Begin Phase 2 — Sentiment Pipeline (discuss-phase, then plan-phase, then execute-phase).
+Phase 2 Plan 01 complete. Execute Phase 2 Plan 02 — alpaca_news + finnhub_news collectors.
 
 ## Accumulated Context
 
@@ -79,6 +79,11 @@ Phase 1 complete. Begin Phase 2 — Sentiment Pipeline (discuss-phase, then plan
 - [Phase 01-06]: PYTHONPATH=src added to Makefile — pip install -e . fails on Python 3.14 with setuptools.backends.legacy
 - [Phase 01-07]: create_scheduler() is a pure factory — no scheduler.start() inside; caller owns lifecycle to avoid event loop coupling
 - [Phase 01-07]: scheduler.shutdown(wait=False) placed before bot_app.stop() so APScheduler releases asyncio handles before event loop exits
+- **[02-01]** FinBERT loaded as module-level singleton — model loads once on first call to get_finbert(), shared across all collectors
+- **[02-01]** score_text() returns None for empty/whitespace input, never 0.0 as placeholder — distinguishes no-content from genuinely neutral
+- **[02-01]** SentimentCollector Protocol uses runtime_checkable so isinstance() checks work at pipeline orchestration time
+- **[02-01]** All Phase 2 API keys use os.environ.get() with empty-string default — collectors that don't use a source won't crash on missing env vars
+- **[02-01]** get_company_name() fallback returns the symbol itself — collectors can always call it safely without None checks
 
 ## Performance Metrics
 
@@ -95,4 +100,5 @@ Phase 1 complete. Begin Phase 2 — Sentiment Pipeline (discuss-phase, then plan
 | Phase 01 P05 | 8 | 2 tasks | 2 files |
 | Phase 01 P06 | 6min | 2 tasks | 6 files |
 | Phase 01 P07 | 4min | 2 tasks | 3 files |
+| 02 | 01 | 9min | 2 | 7 |
 
