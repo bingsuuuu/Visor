@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_plan: "02-02"
+current_plan: "02-04"
 status: in_progress
-stopped_at: Completed 02-01-PLAN.md (sentiment foundation — FinBERT, Protocol, Settings extension)
-last_updated: "2026-04-22T17:29:30Z"
+stopped_at: Completed 02-03-PLAN.md (StockTwits bull/bear ratio collector + Reddit asyncpraw+FinBERT collector)
+last_updated: "2026-04-22T18:20:00Z"
 progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 12
-  completed_plans: 8
+  completed_plans: 10
 ---
 
 # STATE.md — APEX
@@ -26,8 +26,8 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 **Milestone:** v1.0 — Full build
 **Active phase:** Phase 2 — Sentiment Pipeline (in progress, plan 01 complete)
-**Current Plan:** 02-02
-**Last action:** Completed 02-01 (FinBERT singleton, SentimentCollector Protocol, Settings extension — sentiment foundation ready)
+**Current Plan:** 02-04
+**Last action:** Completed 02-03 (StockTwitsCollector public API bull/bear + RedditCollector asyncpraw+FinBERT — two more composite sources ready)
 
 ## Phase Progress
 
@@ -43,12 +43,12 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 ## Last Session
 
-**Stopped at:** Completed 02-01-PLAN.md (FinBERT singleton, SentimentCollector Protocol, Settings extension)
+**Stopped at:** Completed 02-03-PLAN.md (StockTwits bull/bear ratio collector + Reddit asyncpraw+FinBERT collector)
 **Resume file:** None
 
 ## Next Action
 
-Phase 2 Plan 01 complete. Execute Phase 2 Plan 02 — alpaca_news + finnhub_news collectors.
+Phase 2 Plan 03 complete. Execute Phase 2 Plan 04 — GrokXSearchCollector (already committed, check if 02-04 summary is needed).
 
 ## Accumulated Context
 
@@ -84,6 +84,13 @@ Phase 2 Plan 01 complete. Execute Phase 2 Plan 02 — alpaca_news + finnhub_news
 - **[02-01]** SentimentCollector Protocol uses runtime_checkable so isinstance() checks work at pipeline orchestration time
 - **[02-01]** All Phase 2 API keys use os.environ.get() with empty-string default — collectors that don't use a source won't crash on missing env vars
 - **[02-01]** get_company_name() fallback returns the symbol itself — collectors can always call it safely without None checks
+- **[02-02]** FinnhubSocialCollector catches FinnhubAPIException before generic Exception � 403 logs as warning (not error), correct severity for paid-tier restriction
+- **[02-02]** Social score uses Reddit bullishPercent sub-score (not overall aggregate) � Reddit provides the most data-rich sub-score in Finnhub response
+- **[02-02]** No FinBERT call in FinnhubSocialCollector � endpoint provides pre-computed sentiment; raw_text is a description, not model input
+- **[02-03]** StockTwits uses pre-labeled bull/bear counts (no FinBERT) — ratio formula (bull-bear)/total naturally produces [-1,1] score
+- **[02-03]** RedditCollector raises ValueError at __init__ if credentials missing — fail-fast prevents silent None return on every collect() call
+- **[02-03]** asyncpraw opened via single async with block wrapping all 4 subreddits — one session, minimal overhead, guaranteed cleanup
+- **[02-03]** sub.new() break on first post older than 24h — reverse-chronological order means all subsequent posts are also stale
 
 ## Performance Metrics
 
@@ -101,4 +108,6 @@ Phase 2 Plan 01 complete. Execute Phase 2 Plan 02 — alpaca_news + finnhub_news
 | Phase 01 P06 | 6min | 2 tasks | 6 files |
 | Phase 01 P07 | 4min | 2 tasks | 3 files |
 | 02 | 01 | 9min | 2 | 7 |
+| 02 | 02 | 2min | 2 | 4 |
+| 02 | 03 | 2min | 2 | 2 |
 
