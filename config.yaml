@@ -1,4 +1,14 @@
 watchlist:
+  company_names:
+    AAPL: Apple
+    MSFT: Microsoft
+    GOOG: Google
+    NVDA: Nvidia
+    TSLA: Tesla
+    AMD: AMD
+    AVGO: Broadcom
+    META: Meta
+    ORCL: Oracle
   tickers:
     - symbol: AAPL
       role: source
