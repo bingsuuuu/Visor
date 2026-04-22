@@ -2,10 +2,10 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_plan: "02-05"
-status: complete
+current_plan: "03-01"
+status: not_started
 stopped_at: Completed 02-05-PLAN.md (sentiment pipeline orchestrator — all 8 sources wired, end-to-end pipeline complete)
-last_updated: "2026-04-22T09:50:39Z"
+last_updated: "2026-04-22T10:01:26Z"
 progress:
   total_phases: 7
   completed_phases: 2
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 **Milestone:** v1.0 — Full build
 **Active phase:** Phase 2 — Sentiment Pipeline (complete — all 5 plans done)
-**Current Plan:** 02-05 (complete)
+**Current Plan:** Not started
 **Last action:** Completed 02-05 (pipeline orchestrator — all 8 sources wired via collect_all_sentiment(), called from run_session() at session open)
 
 ## Phase Progress
