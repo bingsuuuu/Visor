@@ -71,7 +71,14 @@ Plans:
   3. DTW transfer weights are computed for the 9 target tickers over a 63-day rolling window and recomputed within 24 hours of a regime shift
   4. ORB, B&R, and Sentiment-Driven Momentum strategies fire only in their allowed regimes; STR-03 hard-kills at T+108 minutes regardless of P&L
   5. Staged signal queue populates by 9:25 AM ET with full context (entry, stop, target, size, DA score, regime); intraday signals route via Telegram with a 30-minute confirmation window; no signal executes without explicit operator confirmation
-**Plans**: TBD
+**Plans**: 5 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Foundation: RegimeClassifier, StrategySignal types, repository signal-state methods
+- [ ] 03-02-PLAN.md — ML ensemble: RF/XGBoost/LightGBM/AdaBoost/DT with stacking + blending, MLflow manager
+- [ ] 03-03-PLAN.md — DTW transfer weights over 63-day rolling window, event-triggered retraining checks
+- [ ] 03-04-PLAN.md — ORB, Break-and-Retest, Sentiment-Driven Momentum strategy classes
+- [ ] 03-05-PLAN.md — Signal queue, Telegram inline keyboard confirmation, run_session() Phase 3 wiring
 
 ### Phase 4: Intelligence Layer
 **Goal**: LLM narration, event classification, and sentiment decay enforcement are live; the system runs on a persistent VPS with IBKR connected via IB Gateway in Docker; TimescaleDB and AWS Secrets Manager replace their local equivalents via a single configuration swap each
