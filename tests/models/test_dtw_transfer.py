@@ -6,7 +6,6 @@ MDL-03, MDL-06, MDL-07
 from __future__ import annotations
 
 import numpy as np
-import pytest
 
 
 # ---------------------------------------------------------------------------
@@ -115,15 +114,15 @@ def _make_repo_with_signal_log(regime_rows: list[str], vix_rows: list[float] | N
             "signal_id": str(uuid.uuid4()),
             "ticker": "TSLA",
             "ts": ts,
-            "signal_type": "BUY",
+            "strategy_type": "ORB",
             "regime_state": regime,
-            "confidence": 0.7,
-            "predicted_ma_diff": 0.5,
-            "raw_score": 0.5,
-            "position_size_pct": 0.05,
-            "tp_price": 200.0,
-            "sl_price": 180.0,
-            "expiry_ts": ts + timedelta(hours=24),
+            "entry_price": 200.0,
+            "stop_loss": 180.0,
+            "target_price": 220.0,
+            "position_size_usd": 1000.0,
+            "da_penalty": 0.0,
+            "veto_decision": None,
+            "operator_confirmed": None,
         })
 
     if vix_rows:

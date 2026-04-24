@@ -24,3 +24,4 @@ xai-sdk
 xgboost>=3.2.0
 lightgbm>=4.0
 mlflow>=2.10
+tslearn>=0.6.4
