@@ -5,8 +5,14 @@ import enum
 import structlog
 from typing import TYPE_CHECKING
 
-from telegram import Bot, Update
-from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes, Application
+from telegram import Bot, InlineKeyboardMarkup, Update
+from telegram.ext import (
+    ApplicationBuilder,
+    CallbackQueryHandler,
+    CommandHandler,
+    ContextTypes,
+    Application,
+)
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.triggers.cron import CronTrigger
 
@@ -68,11 +74,61 @@ async def status_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     await update.message.reply_text(status_text)
 
 
+async def _signal_confirm_callback(
+    update: Update, context: ContextTypes.DEFAULT_TYPE
+) -> None:
+    """Handle Confirm/Reject inline button presses on signal cards.
+
+    Must call query.answer() first to acknowledge the button press.
+    Pattern: r"^(confirm|reject):" — registered in build_bot() before return.
+    """
+    query = update.callback_query
+    # Acknowledge button press immediately (required by Telegram API)
+    await query.answer()
+
+    repo: ApexRepository | None = context.bot_data.get("repo")
+    if repo is None:
+        return
+
+    # Parse action and signal_id from callback_data (e.g. "confirm:uuid-here")
+    action, signal_id = query.data.split(":", 1)
+
+    if action == "confirm":
+        repo.update_signal_confirmed(signal_id, confirmed=True)
+        status_text = "STATUS: CONFIRMED"
+        log.info("signal_confirmed", signal_id=signal_id)
+    else:
+        repo.update_signal_confirmed(signal_id, confirmed=False)
+        status_text = "STATUS: REJECTED"
+        log.info("signal_rejected", signal_id=signal_id)
+
+    # Edit message to remove keyboard and show final decision
+    try:
+        await query.edit_message_text(
+            text=query.message.text + f"\n\n{status_text}",
+            reply_markup=None,
+        )
+    except Exception as exc:
+        # Suppress BadRequest if message was already modified (race condition)
+        log.debug("signal_confirm_edit_suppressed", signal_id=signal_id, error=str(exc))
+
+
 def build_bot(token: str) -> Application:
-    """Build and return the Telegram Application with /halt and /status registered."""
+    """Build and return the Telegram Application with all handlers registered.
+
+    Registers (in order):
+      1. /halt — suspend signal generation
+      2. /status — session status summary
+      3. CallbackQueryHandler — confirm/reject signal card inline buttons
+
+    IMPORTANT: CallbackQueryHandler is registered BEFORE return app (not after
+    bot_app.start()) — registering after start() silently drops the handler.
+    """
     app = ApplicationBuilder().token(token).build()
     app.add_handler(CommandHandler("halt", halt_handler))
     app.add_handler(CommandHandler("status", status_handler))
+    # Register callback handler for signal confirm/reject inline keyboard buttons
+    app.add_handler(CallbackQueryHandler(_signal_confirm_callback, pattern=r"^(confirm|reject):"))
     log.info("telegram_bot_built")
     return app
 
