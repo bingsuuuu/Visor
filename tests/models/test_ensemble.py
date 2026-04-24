@@ -5,7 +5,6 @@ implementation exists.
 """
 from __future__ import annotations
 
-import os
 import shutil
 import tempfile
 
@@ -109,8 +108,10 @@ class TestMLflowManager:
 
     @pytest.fixture()
     def tracking_dir(self):
+        """Yield a file:/// URI pointing at a fresh temp directory."""
+        from pathlib import Path
         d = tempfile.mkdtemp()
-        yield d
+        yield Path(d).as_uri()
         shutil.rmtree(d, ignore_errors=True)
 
     @pytest.fixture()
@@ -136,26 +137,9 @@ class TestMLflowManager:
         )
         assert run_id is not None
 
-        # Search for production run
         import mlflow
         mlflow.set_tracking_uri(tracking_dir)
         client = mlflow.tracking.MlflowClient()
-        runs = client.search_runs(
-            experiment_ids=["0"],
-            filter_string="tags.status = 'production'",
-        )
-        # May be experiment ID 1 — search all experiments
-        from mlflow.entities import ViewType
-        runs = client.search_runs(
-            experiment_ids=[r.info.experiment_id for r in client.search_runs(
-                experiment_ids=["0"],
-                filter_string="",
-            )] if False else None,
-            filter_string="tags.status = 'production'",
-            run_view_type=ViewType.ALL,
-        ) if False else []
-
-        # Use search_runs with experiment name
         exp = client.get_experiment_by_name("apex_ensemble")
         assert exp is not None, "Experiment 'apex_ensemble' must exist"
         runs = client.search_runs(
