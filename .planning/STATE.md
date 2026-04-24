@@ -4,13 +4,13 @@ milestone: v1.0
 milestone_name: milestone
 current_plan: Not started
 status: unknown
-stopped_at: Phase 3 context gathered
-last_updated: "2026-04-23T11:17:40.714Z"
+stopped_at: Completed 03-01-PLAN.md (type contracts and regime classification — RegimeClassifier, StrategySignal, signal-state repo methods, mlflow URI)
+last_updated: "2026-04-24T00:53:18.922Z"
 progress:
   total_phases: 4
   completed_phases: 2
-  total_plans: 12
-  completed_plans: 12
+  total_plans: 17
+  completed_plans: 13
 ---
 
 ---
@@ -58,8 +58,8 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 ## Last Session
 
-**Stopped at:** Phase 3 context gathered
-**Resume file:** .planning/phases/03-logic-engine/03-CONTEXT.md
+**Stopped at:** Completed 03-01-PLAN.md (type contracts and regime classification — RegimeClassifier, StrategySignal, signal-state repo methods, mlflow URI)
+**Resume file:** None
 
 ## Next Action
 
@@ -111,6 +111,10 @@ Phase 2 complete. Run `/gsd:verify-work 2` or proceed to Phase 3 — Logic Engin
 - [Phase 02-05]: Fear & Greed collected once per session (not per ticker) — written to macro_sentiment, gate flags returned in result dict for Phase 3 use
 - [Phase 02-05]: Composite score NOT materialised in pipeline — Phase 3 queries sentiment_signals rows directly at decision time to allow re-weighting
 - [Phase 02-05]: _build_collectors() guards tickers_list[0] access with empty-list check to prevent IndexError on empty watchlist
+- [Phase 03-01]: Ljung-Box run on 30d RETURNS (pct_change) not price levels — non-stationary prices produce spurious autocorrelation
+- [Phase 03-01]: update_signal_expired() WHERE operator_confirmed IS NULL prevents TOCTOU race with Telegram confirmation callback
+- [Phase 03-01]: mlflow_tracking_uri uses Path(__file__) for absolute path — immune to CWD differences between CLI and scheduler
+- [Phase 03-01]: da_penalty field is 0.0 stub in Phase 3; real DA scoring deferred to Phase 5
 
 ## Performance Metrics
 
@@ -132,4 +136,5 @@ Phase 2 complete. Run `/gsd:verify-work 2` or proceed to Phase 3 — Logic Engin
 | 02 | 03 | 2min | 2 | 2 |
 | Phase 02 P04 | 3min | 2 tasks | 3 files |
 | Phase 02 P05 | 226s | 2 tasks | 3 files |
+| Phase 03 P01 | 3min | 2 tasks | 8 files |
 

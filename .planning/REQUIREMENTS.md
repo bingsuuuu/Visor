@@ -36,8 +36,8 @@
 
 ### Regime Classification
 
-- [ ] **REG-01**: System classifies market regime at session open into one of 5 states using VIX level, 20-day ATR percentile (vs 252-day history), and 30-day rolling autocorrelation (Ljung-Box test): Trending-Bullish, Trending-Bearish, Range-Bound, High-Volatility, Macro-Shock
-- [ ] **REG-02**: In Macro-Shock regime (VIX > 35), system lowers DA veto threshold to 0.45 and freezes new positions pending operator review
+- [x] **REG-01**: System classifies market regime at session open into one of 5 states using VIX level, 20-day ATR percentile (vs 252-day history), and 30-day rolling autocorrelation (Ljung-Box test): Trending-Bullish, Trending-Bearish, Range-Bound, High-Volatility, Macro-Shock
+- [x] **REG-02**: In Macro-Shock regime (VIX > 35), system lowers DA veto threshold to 0.45 and freezes new positions pending operator review
 
 ### Modeling
 
@@ -172,8 +172,8 @@
 | SENT-04 | Phase 2 | Complete |
 | SENT-05 | Phase 2 | Complete |
 | SENT-06 | Phase 2 | Complete |
-| REG-01 | Phase 3 | Pending |
-| REG-02 | Phase 3 | Pending |
+| REG-01 | Phase 3 | Complete |
+| REG-02 | Phase 3 | Complete |
 | MDL-01 | Phase 3 | Pending |
 | MDL-02 | Phase 3 | Pending |
 | MDL-03 | Phase 3 | Pending |
