@@ -4,13 +4,13 @@ milestone: v1.0
 milestone_name: milestone
 current_plan: Not started
 status: unknown
-stopped_at: Completed 03-01-PLAN.md (type contracts and regime classification — RegimeClassifier, StrategySignal, signal-state repo methods, mlflow URI)
-last_updated: "2026-04-24T00:53:18.922Z"
+stopped_at: Completed 03-02-PLAN.md (ML ensemble with MLflow tracking — EnsembleModel, MLflowManager, R² promotion gate)
+last_updated: "2026-04-24T01:07:04.112Z"
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 17
-  completed_plans: 13
+  completed_plans: 14
 ---
 
 ---
@@ -58,7 +58,7 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 ## Last Session
 
-**Stopped at:** Completed 03-01-PLAN.md (type contracts and regime classification — RegimeClassifier, StrategySignal, signal-state repo methods, mlflow URI)
+**Stopped at:** Completed 03-02-PLAN.md (ML ensemble with MLflow tracking — EnsembleModel, MLflowManager, R² promotion gate)
 **Resume file:** None
 
 ## Next Action
@@ -115,6 +115,10 @@ Phase 2 complete. Run `/gsd:verify-work 2` or proceed to Phase 3 — Logic Engin
 - [Phase 03-01]: update_signal_expired() WHERE operator_confirmed IS NULL prevents TOCTOU race with Telegram confirmation callback
 - [Phase 03-01]: mlflow_tracking_uri uses Path(__file__) for absolute path — immune to CWD differences between CLI and scheduler
 - [Phase 03-01]: da_penalty field is 0.0 stub in Phase 3; real DA scoring deferred to Phase 5
+- [Phase 03-02]: _normalise_uri() converts bare Windows paths to file:/// URI — MLflow's URI scheme detector splits on ':' so C:\path produces scheme 'c' which MLflow rejects
+- [Phase 03-02]: r2_walkforward metric = blending R² on held-out 20% set — consistent, reproducible baseline for R² promotion gate comparisons
+- [Phase 03-02]: Blending weights clip negative R² to 0.0 before normalisation — negative base model R² should contribute zero weight, not a subtractive weight
+- [Phase 03-02]: _ema_model is None by default, only initialised via train_ema_diff() — raises ValueError on predict_ema_diff() if untrained; no silent fallback
 
 ## Performance Metrics
 
@@ -137,4 +141,5 @@ Phase 2 complete. Run `/gsd:verify-work 2` or proceed to Phase 3 — Logic Engin
 | Phase 02 P04 | 3min | 2 tasks | 3 files |
 | Phase 02 P05 | 226s | 2 tasks | 3 files |
 | Phase 03 P01 | 3min | 2 tasks | 8 files |
+| Phase 03 P02 | 12min | 2 tasks | 5 files |
 
