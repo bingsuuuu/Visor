@@ -97,6 +97,41 @@ class ApexRepository:
             [ts, fg_score]
         )
 
+    # --- Signal state mutations (Phase 3 — Telegram callback + expiry) ---
+
+    def update_signal_confirmed(self, signal_id: str, confirmed: bool) -> None:
+        """Set operator_confirmed for a signal. Called by Telegram inline-button callback."""
+        self._conn.execute(
+            "UPDATE signal_log SET operator_confirmed = ? WHERE signal_id = ?",
+            [confirmed, signal_id],
+        )
+
+    def update_signal_expired(self, signal_id: str) -> None:
+        """Mark signal expired (veto_decision=TRUE, veto_reason='expired').
+
+        Only applied when operator_confirmed IS NULL to prevent the expiry/confirm
+        race condition (Research Pitfall 5): if the operator already clicked, the
+        update is a no-op.
+        """
+        self._conn.execute(
+            "UPDATE signal_log "
+            "SET veto_decision = TRUE, veto_reason = 'expired' "
+            "WHERE signal_id = ? AND operator_confirmed IS NULL",
+            [signal_id],
+        )
+
+    def get_signal_confirmed(self, signal_id: str) -> bool | None:
+        """Return current operator_confirmed state, or None if not yet decided.
+
+        Used by the expiry task to check confirmation status before calling
+        update_signal_expired(), avoiding a TOCTOU window.
+        """
+        result = self._conn.execute(
+            "SELECT operator_confirmed FROM signal_log WHERE signal_id = ?",
+            [signal_id],
+        ).fetchone()
+        return result[0] if result else None
+
     # --- Lifecycle ---
 
     def close(self) -> None:

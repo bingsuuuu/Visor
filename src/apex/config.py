@@ -24,6 +24,12 @@ class Settings:
     reddit_client_id: str = field(default_factory=lambda: os.environ.get("REDDIT_CLIENT_ID", ""))
     reddit_client_secret: str = field(default_factory=lambda: os.environ.get("REDDIT_CLIENT_SECRET", ""))
     grok_api_key: str = field(default_factory=lambda: os.environ.get("GROK_API_KEY", ""))
+    mlflow_tracking_uri: str = field(
+        default_factory=lambda: os.environ.get(
+            "MLFLOW_TRACKING_URI",
+            str(Path(__file__).parent.parent.parent / "data" / "mlruns"),
+        )
+    )
 
 
 def load_config(path: str = "config.yaml") -> dict[str, Any]:
