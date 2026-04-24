@@ -43,11 +43,11 @@
 
 - [x] **MDL-01**: System trains ensemble base layer of Random Forest, XGBoost, LightGBM, AdaBoost, and Decision Tree on normalised features
 - [x] **MDL-02**: System produces final predictions via stacking (linear meta-model on 5-fold CV meta-features) and blending (held-out validation set weights); blending is default for live trading
-- [ ] **MDL-03**: System computes DTW transfer weights (w_i = 1/d_i) over 63-day rolling window from source stocks (AAPL, MSFT, GOOG) to transfer targets (TSLA, NVDA, AMD, AVGO, META, ORCL); minimum weight floor 0.05
+- [x] **MDL-03**: System computes DTW transfer weights (w_i = 1/d_i) over 63-day rolling window from source stocks (AAPL, MSFT, GOOG) to transfer targets (TSLA, NVDA, AMD, AVGO, META, ORCL); minimum weight floor 0.05
 - [x] **MDL-04**: System uses MA_Diff (5-day MA difference) as primary prediction target and EMA_Diff as secondary; Close_Diff not used as primary signal
 - [x] **MDL-05**: All model versions tracked in MLflow; monthly scheduled retraining on first Sunday (252-day rolling window); new model promoted only if walk-forward R² ≥ current production; auto-rollback if new model underperforms in first 21 live trading days
-- [ ] **MDL-06**: DTW weights recomputed monthly (aligned with retraining) and within 24 hours on regime shift detection for affected tickers
-- [ ] **MDL-07**: Event-triggered retraining initiated within 24 hours if: VIX > 30 for 3 consecutive days, regime shift persisting 5+ sessions, or rolling 21-day directional accuracy < 50%
+- [x] **MDL-06**: DTW weights recomputed monthly (aligned with retraining) and within 24 hours on regime shift detection for affected tickers
+- [x] **MDL-07**: Event-triggered retraining initiated within 24 hours if: VIX > 30 for 3 consecutive days, regime shift persisting 5+ sessions, or rolling 21-day directional accuracy < 50%
 
 ### Strategies
 
@@ -176,11 +176,11 @@
 | REG-02 | Phase 3 | Complete |
 | MDL-01 | Phase 3 | Complete |
 | MDL-02 | Phase 3 | Complete |
-| MDL-03 | Phase 3 | Pending |
+| MDL-03 | Phase 3 | Complete |
 | MDL-04 | Phase 3 | Complete |
 | MDL-05 | Phase 3 | Complete |
-| MDL-06 | Phase 3 | Pending |
-| MDL-07 | Phase 3 | Pending |
+| MDL-06 | Phase 3 | Complete |
+| MDL-07 | Phase 3 | Complete |
 | STR-01 | Phase 3 | Pending |
 | STR-02 | Phase 3 | Pending |
 | STR-03 | Phase 3 | Pending |

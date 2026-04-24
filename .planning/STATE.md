@@ -4,13 +4,13 @@ milestone: v1.0
 milestone_name: milestone
 current_plan: Not started
 status: unknown
-stopped_at: Completed 03-02-PLAN.md (ML ensemble with MLflow tracking — EnsembleModel, MLflowManager, R² promotion gate)
-last_updated: "2026-04-24T01:07:04.112Z"
+stopped_at: Completed 03-03-PLAN.md (DTW transfer weights — DTWTransfer, compute_dtw_weights, 3 retraining triggers)
+last_updated: "2026-04-24T01:17:24.622Z"
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 17
-  completed_plans: 14
+  completed_plans: 15
 ---
 
 ---
@@ -58,7 +58,7 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 ## Last Session
 
-**Stopped at:** Completed 03-02-PLAN.md (ML ensemble with MLflow tracking — EnsembleModel, MLflowManager, R² promotion gate)
+**Stopped at:** Completed 03-03-PLAN.md (DTW transfer weights — DTWTransfer, compute_dtw_weights, 3 retraining triggers)
 **Resume file:** None
 
 ## Next Action
@@ -119,6 +119,9 @@ Phase 2 complete. Run `/gsd:verify-work 2` or proceed to Phase 3 — Logic Engin
 - [Phase 03-02]: r2_walkforward metric = blending R² on held-out 20% set — consistent, reproducible baseline for R² promotion gate comparisons
 - [Phase 03-02]: Blending weights clip negative R² to 0.0 before normalisation — negative base model R² should contribute zero weight, not a subtractive weight
 - [Phase 03-02]: _ema_model is None by default, only initialised via train_ema_diff() — raises ValueError on predict_ema_diff() if untrained; no silent fallback
+- [Phase 03-03]: Budget-aware floor redistribution: partitions free/floored sources, guaranteeing min_weight >= 0.05 after normalisation without naive floor-then-normalise compression
+- [Phase 03-03]: DTW weights held in-memory per session, NOT persisted to DuckDB — re-derived from fresh 63-day close at each session open
+- [Phase 03-03]: MDL-06 APScheduler monthly job deferred per CONTEXT.md locked decision — event-triggered recomputation at session open covers regime-shift-within-24h for Phase 3
 
 ## Performance Metrics
 
@@ -142,4 +145,5 @@ Phase 2 complete. Run `/gsd:verify-work 2` or proceed to Phase 3 — Logic Engin
 | Phase 02 P05 | 226s | 2 tasks | 3 files |
 | Phase 03 P01 | 3min | 2 tasks | 8 files |
 | Phase 03 P02 | 12min | 2 tasks | 5 files |
+| Phase 03 P03 | 8min | 2 tasks | 4 files |
 
