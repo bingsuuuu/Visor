@@ -4,13 +4,13 @@ milestone: v1.0
 milestone_name: milestone
 current_plan: Not started
 status: unknown
-stopped_at: Completed 03-03-PLAN.md (DTW transfer weights — DTWTransfer, compute_dtw_weights, 3 retraining triggers)
-last_updated: "2026-04-24T01:17:24.622Z"
+stopped_at: Completed 03-04-PLAN.md (strategy implementations — ORB, BreakAndRetest, SDM, 27 tests GREEN)
+last_updated: "2026-04-24T01:22:57.094Z"
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 17
-  completed_plans: 15
+  completed_plans: 16
 ---
 
 ---
@@ -58,7 +58,7 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 ## Last Session
 
-**Stopped at:** Completed 03-03-PLAN.md (DTW transfer weights — DTWTransfer, compute_dtw_weights, 3 retraining triggers)
+**Stopped at:** Completed 03-04-PLAN.md (strategy implementations — ORB, BreakAndRetest, SDM, 27 tests GREEN)
 **Resume file:** None
 
 ## Next Action
@@ -122,6 +122,10 @@ Phase 2 complete. Run `/gsd:verify-work 2` or proceed to Phase 3 — Logic Engin
 - [Phase 03-03]: Budget-aware floor redistribution: partitions free/floored sources, guaranteeing min_weight >= 0.05 after normalisation without naive floor-then-normalise compression
 - [Phase 03-03]: DTW weights held in-memory per session, NOT persisted to DuckDB — re-derived from fresh 63-day close at each session open
 - [Phase 03-03]: MDL-06 APScheduler monthly job deferred per CONTEXT.md locked decision — event-triggered recomputation at session open covers regime-shift-within-24h for Phase 3
+- [Phase 03-04]: ORB volume gate bypassed (not blocked) when avg_5min_volume_20d=None — graceful degradation for missing intraday 5-min bar data in Phase 3
+- [Phase 03-04]: B&R direction alignment enforced per regime: Trending-Bullish accepts only long; Trending-Bearish accepts only short; High-Volatility accepts both
+- [Phase 03-04]: SDM None vs 0.0 distinction: absent/None source = invalid; 0.0 = valid neutral (no directional vote) — prevents neutral data from masquerading as consensus
+- [Phase 03-04]: SDM degraded gate fires with da_penalty=0.10 rather than suppressing — preserves signal information for Phase 5 DA scoring to discount appropriately
 
 ## Performance Metrics
 
@@ -146,4 +150,5 @@ Phase 2 complete. Run `/gsd:verify-work 2` or proceed to Phase 3 — Logic Engin
 | Phase 03 P01 | 3min | 2 tasks | 8 files |
 | Phase 03 P02 | 12min | 2 tasks | 5 files |
 | Phase 03 P03 | 8min | 2 tasks | 4 files |
+| Phase 03 P04 | 205s | 2 tasks | 8 files |
 

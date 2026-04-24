@@ -51,9 +51,9 @@
 
 ### Strategies
 
-- [ ] **STR-01**: Opening Range Breakout strategy executes in Trending regimes only — breakout above/below first 5-minute candle high/low with volume confirmation at 1.5× 20-day average volume for same 5-minute window
-- [ ] **STR-02**: Break and Retest strategy executes in Trending and High-Volatility regimes — entry on pullback to broken level; supply/demand zones derived from 20-day volume profile
-- [ ] **STR-03**: Sentiment-Driven Momentum strategy fires only when 4 of 5 directional sentiment sources agree (Alpaca News FinBERT, Finnhub social, StockTwits, Reddit PRAW, Grok x_search); hard-kill at T+108 minutes regardless of P&L; not active in Range-Bound or Macro-Shock; degraded gate (majority-of-available + mandatory +0.10 DA penalty) when fewer than 3 sources return valid scores
+- [x] **STR-01**: Opening Range Breakout strategy executes in Trending regimes only — breakout above/below first 5-minute candle high/low with volume confirmation at 1.5× 20-day average volume for same 5-minute window
+- [x] **STR-02**: Break and Retest strategy executes in Trending and High-Volatility regimes — entry on pullback to broken level; supply/demand zones derived from 20-day volume profile
+- [x] **STR-03**: Sentiment-Driven Momentum strategy fires only when 4 of 5 directional sentiment sources agree (Alpaca News FinBERT, Finnhub social, StockTwits, Reddit PRAW, Grok x_search); hard-kill at T+108 minutes regardless of P&L; not active in Range-Bound or Macro-Shock; degraded gate (majority-of-available + mandatory +0.10 DA penalty) when fewer than 3 sources return valid scores
 
 ### Execution & Operations
 
@@ -181,9 +181,9 @@
 | MDL-05 | Phase 3 | Complete |
 | MDL-06 | Phase 3 | Complete |
 | MDL-07 | Phase 3 | Complete |
-| STR-01 | Phase 3 | Pending |
-| STR-02 | Phase 3 | Pending |
-| STR-03 | Phase 3 | Pending |
+| STR-01 | Phase 3 | Complete |
+| STR-02 | Phase 3 | Complete |
+| STR-03 | Phase 3 | Complete |
 | OPS-01 | Phase 3 | Pending |
 | OPS-02 | Phase 3 | Pending |
 | OPS-03 | Phase 3 | Pending |
