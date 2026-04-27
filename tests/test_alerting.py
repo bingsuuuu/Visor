@@ -78,7 +78,7 @@ def test_build_bot_registers_handlers():
         mock_app = MagicMock()
         mock_builder.return_value.token.return_value.build.return_value = mock_app
         build_bot("fake_token")
-        assert mock_app.add_handler.call_count == 2
+        assert mock_app.add_handler.call_count == 3  # /halt, /status, CallbackQueryHandler
 
 
 def test_create_scheduler_registers_two_jobs():
