@@ -97,6 +97,16 @@ class ApexRepository:
             [ts, fg_score]
         )
 
+    # --- External factors (ML features) ---
+
+    def get_external_factors(self, ticker: str, start: datetime, end: datetime) -> pd.DataFrame:
+        """Retrieve external_factors rows for a ticker in [start, end], long format."""
+        return self._conn.execute(
+            "SELECT ticker, ts, feature, value FROM external_factors "
+            "WHERE ticker = ? AND ts BETWEEN ? AND ? ORDER BY ts",
+            [ticker, start, end],
+        ).df()
+
     # --- Signal state mutations (Phase 3 — Telegram callback + expiry) ---
 
     def update_signal_confirmed(self, signal_id: str, confirmed: bool) -> None:

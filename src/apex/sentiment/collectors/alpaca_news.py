@@ -42,7 +42,7 @@ class AlpacaNewsCollector:
 
         try:
             start = datetime.now(timezone.utc) - timedelta(hours=24)
-            req = NewsRequest(symbols=[ticker], start=start, limit=50)
+            req = NewsRequest(symbols=ticker, start=start, limit=50)
             response = await asyncio.to_thread(self._client.get_news, req)
             articles = response.data.get("news", [])
         except Exception as exc:
