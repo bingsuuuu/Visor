@@ -4,13 +4,13 @@ milestone: v1.0
 milestone_name: milestone
 current_plan: Not started
 status: unknown
-stopped_at: Checkpoint reached at Task 3 of 03-05-PLAN.md — awaiting human verification
-last_updated: "2026-04-24T02:08:49.272Z"
+stopped_at: Completed 03-05-PLAN.md — signal queue, alerting, main.py Phase 3 integration complete
+last_updated: "2026-04-28T03:17:49.766Z"
 progress:
   total_phases: 4
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 17
-  completed_plans: 16
+  completed_plans: 17
 ---
 
 ---
@@ -40,17 +40,17 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 ## Current Status
 
 **Milestone:** v1.0 — Full build
-**Active phase:** Phase 2 — Sentiment Pipeline (complete — all 5 plans done)
-**Current Plan:** Not started
-**Last action:** Completed 02-05 (pipeline orchestrator — all 8 sources wired via collect_all_sentiment(), called from run_session() at session open)
+**Active phase:** Phase 3 — Logic Engine (complete — all 5 plans done)
+**Current Plan:** Not started (Phase 3 complete; Phase 4 is next)
+**Last action:** Completed 03-05 (signal queue, Mode 1 Telegram confirmation flow, run_session() Phase 3 wiring — REG-02 gate, DTW scalar, ORB intraday dispatch, composite sentiment feature injection)
 
 ## Phase Progress
 
 | Phase | Status | Started | Completed |
 |-------|--------|---------|-----------|
 | 1. Data Infrastructure | Complete | 2026-04-06 | 2026-04-08 |
-| 2. Sentiment Pipeline | In progress | 2026-04-22 | - |
-| 3. Logic Engine | Not started | - | - |
+| 2. Sentiment Pipeline | Complete | 2026-04-22 | 2026-04-22 |
+| 3. Logic Engine | Complete | 2026-04-22 | 2026-04-27 |
 | 4. Intelligence Layer | Not started | - | - |
 | 5. Safety Layer | Not started | - | - |
 | 6. Web Dashboard | Not started | - | - |
@@ -58,12 +58,12 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 ## Last Session
 
-**Stopped at:** Checkpoint reached at Task 3 of 03-05-PLAN.md — awaiting human verification
+**Stopped at:** Completed 03-05-PLAN.md — signal queue, alerting, main.py Phase 3 integration complete
 **Resume file:** None
 
 ## Next Action
 
-Phase 2 complete. Run `/gsd:verify-work 2` or proceed to Phase 3 — Logic Engine.
+Phase 3 complete. Run `/gsd:verify-work 3` or proceed to Phase 4 — Intelligence Layer.
 
 ## Accumulated Context
 
@@ -126,6 +126,11 @@ Phase 2 complete. Run `/gsd:verify-work 2` or proceed to Phase 3 — Logic Engin
 - [Phase 03-04]: B&R direction alignment enforced per regime: Trending-Bullish accepts only long; Trending-Bearish accepts only short; High-Volatility accepts both
 - [Phase 03-04]: SDM None vs 0.0 distinction: absent/None source = invalid; 0.0 = valid neutral (no directional vote) — prevents neutral data from masquerading as consensus
 - [Phase 03-04]: SDM degraded gate fires with da_penalty=0.10 rather than suppressing — preserves signal information for Phase 5 DA scoring to discount appropriately
+- [Phase 03-05]: CallbackQueryHandler registered inside build_bot() before return — not after bot_app.start() — PTB v22 handler lifecycle requirement
+- [Phase 03-05]: DTW scalar = mean(dtw_weights[ticker].values()) applied uniformly in pre-market loop and ORB intraday task; defaults to 1.0 when no DTW data available
+- [Phase 03-05]: Composite sentiment score injected at inference time as features_df["composite_sentiment"] column, not materialised in DB — allows future re-weighting without schema changes
+- [Phase 03-05]: _expire_signal checks get_signal_confirmed() before calling update_signal_expired(); update_signal_expired() has IS NULL guard as double TOCTOU protection
+- [Phase 03-05]: Training aborts gracefully with "no feature data" when external_factors is empty — expected in Phase 3; Phase 4 data pipeline will populate it
 
 ## Performance Metrics
 
@@ -151,4 +156,5 @@ Phase 2 complete. Run `/gsd:verify-work 2` or proceed to Phase 3 — Logic Engin
 | Phase 03 P02 | 12min | 2 tasks | 5 files |
 | Phase 03 P03 | 8min | 2 tasks | 4 files |
 | Phase 03 P04 | 205s | 2 tasks | 8 files |
+| Phase 03 P05 | multi-session | 3 tasks | 5 files |
 

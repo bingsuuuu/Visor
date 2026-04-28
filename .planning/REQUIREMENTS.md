@@ -57,9 +57,9 @@
 
 ### Execution & Operations
 
-- [ ] **OPS-01**: System stages all qualifying pre-market signals at 4:00–9:25 AM ET with full context (entry, stop, target, position size, DA score, LLM narrative) for operator review at 9:25 PM SGT before session opens; signals ranked by DA clearance score (lowest penalty first)
-- [ ] **OPS-02**: Intraday signals (ORB, B&R) routed via Telegram with 30-minute confirmation window; expired unconfirmed signals discarded and logged — never auto-executed under any circumstances
-- [ ] **OPS-03**: Mode 1 Advisory is permanent default — no order submitted without explicit operator confirmation; confirmation screen displays entry, stop, target, position size, DA score, regime state, LLM narrative
+- [x] **OPS-01**: System stages all qualifying pre-market signals at 4:00–9:25 AM ET with full context (entry, stop, target, position size, DA score, LLM narrative) for operator review at 9:25 PM SGT before session opens; signals ranked by DA clearance score (lowest penalty first)
+- [x] **OPS-02**: Intraday signals (ORB, B&R) routed via Telegram with 30-minute confirmation window; expired unconfirmed signals discarded and logged — never auto-executed under any circumstances
+- [x] **OPS-03**: Mode 1 Advisory is permanent default — no order submitted without explicit operator confirmation; confirmation screen displays entry, stop, target, position size, DA score, regime state, LLM narrative
 
 ### LLM Intelligence
 
@@ -184,9 +184,9 @@
 | STR-01 | Phase 3 | Complete |
 | STR-02 | Phase 3 | Complete |
 | STR-03 | Phase 3 | Complete |
-| OPS-01 | Phase 3 | Pending |
-| OPS-02 | Phase 3 | Pending |
-| OPS-03 | Phase 3 | Pending |
+| OPS-01 | Phase 3 | Complete |
+| OPS-02 | Phase 3 | Complete |
+| OPS-03 | Phase 3 | Complete |
 | LLM-01 | Phase 4 | Pending |
 | LLM-02 | Phase 4 | Pending |
 | LLM-03 | Phase 4 | Pending |
