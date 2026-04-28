@@ -418,24 +418,23 @@ async def run_session(
 
             # Download VIX and classify regime
             try:
+                import pandas as pd
                 import yfinance as yf
                 import numpy as np
                 vix_data = yf.download("^VIX", period="1y", progress=False, auto_adjust=True)
                 vix_close = float(vix_data["Close"].iloc[-1]) if not vix_data.empty else 20.0
-                atr_series = vix_data["Close"].values if not vix_data.empty else np.array([20.0])
-                ohlcv_252 = {"close": vix_data["Close"].values if not vix_data.empty else np.array([20.0])}
+                atr_series = pd.Series(vix_data["Close"].values) if not vix_data.empty else pd.Series([20.0])
+                ohlcv_252 = {"close": pd.Series(vix_data["Close"].values) if not vix_data.empty else pd.Series([20.0])}
             except Exception as exc:
                 log.warning("vix_download_failed", error=str(exc), fallback_vix=20.0)
                 import numpy as np
                 vix_close = 20.0
-                atr_series = np.array([20.0])
-                ohlcv_252 = {"close": np.array([20.0])}
+                atr_series = pd.Series([20.0])
+                ohlcv_252 = {"close": pd.Series([20.0])}
 
-            import pandas as pd
-            ohlcv_close_series = pd.Series(ohlcv_252["close"])
-            regime = RegimeClassifier.classify(
+            regime = RegimeClassifier().classify(
                 vix_close=vix_close,
-                close_series=ohlcv_close_series,
+                close_series=ohlcv_252["close"],
                 atr_series=atr_series,
             )
             log.info("regime_classified", regime=regime, vix=vix_close)
@@ -444,9 +443,11 @@ async def run_session(
             # REG-02: Macro-Shock gate — suppress all signals
             # ----------------------------------------------------------------
             if regime == RegimeClassifier.MACRO_SHOCK:
+                da_threshold = 0.45  # REG-02: lower DA veto threshold in Macro-Shock
                 log.warning(
                     "macro_shock_regime_active",
                     vix=vix_close,
+                    da_threshold=da_threshold,
                     action="all_signals_suppressed",
                     note="REG-02: no new positions in Macro-Shock; operator review required",
                 )
